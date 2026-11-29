@@ -22,7 +22,7 @@ Verify at the end of the work with a phone-size and a desktop preview screenshot
 - **Tables** scroll inside their own box (`overflow-x-auto`), never the page.
 - **Text** truncates with a title, never pushes the layout wider. `min-w-0` on flex children that hold text.
 - Heights with `dvh`, never `vh` for full-screen roots on phones.
-- **Sign-in split screen:** brand panel beside the form on desktop, a compact brand bar on top on phones.
+- **Sign-in split screen:** brand panel beside the form on desktop. On phones, a compact brand bar is not enough: use a branded hero, a short form and an error above the button (`26-mobile-pwa-and-embedded.md`).
 
 ## Accessibility
 
@@ -43,3 +43,4 @@ Apps run inside a sandboxed frame. That affects:
 - **Navigation:** open platform pages (a booking page, a payment link) in a new tab with `target="_blank" rel="noopener"`, never in the app frame.
 - **Clipboard:** use a hidden textarea and `document.execCommand("copy")` first, then the Clipboard API.
 - **Storage:** `localStorage` may be off; wrap every read and write in try/catch.
+- **Embedded and home-screen use:** when the app is in a webview, an iframe, or opened with `?app=1`, hide "Back to the website" and install prompts, and respect `env(safe-area-inset-bottom)`. Prefer a top-level webview over an iframe (`26-mobile-pwa-and-embedded.md`).

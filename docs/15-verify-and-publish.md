@@ -11,12 +11,13 @@
 
 ## Publish
 
-1. User says publish.
-2. **live status**: which version is live, is the new one ready.
+1. The user says publish in this conversation, or they have already given standing approval to publish after you finish and verify. Do not publish otherwise. When that is true, always publish after the checks below: do not leave finished work unpublished.
+2. **live status**: which version is live, is the new one ready. If someone else has already published a newer version, stop, read again, and only then continue.
 3. **publish** without confirm: the preview of what goes live. Show it.
-4. On yes: **publish** again with confirm.
+4. On yes (or under standing approval for this round): **publish** again with confirm.
 5. If sub-account data needs approval: nothing went live. The owner opens the app builder, Publish, approves the listed queries (and the app's permissions for outside actions), then publish again.
-6. Open the live link in a browser and confirm the change. A sign-in is needed, so ask the owner to sign in in the browser pane if the AI is checking.
+6. Open the live link in a browser and confirm it returns a normal page (not an error) and that the new bundle is being served. A sign-in is needed, so ask the owner to sign in in the browser pane if the AI is checking.
+7. A publish creates a new internal id. Tabs or installed apps left open on the previous id get HTTP 423 ("This app is not published right now"). The app must reload itself once (`24-self-healing-runtime.md`). Tell the owner they may need to close and reopen a phone app once if it was already showing that message.
 
 ## After publishing
 

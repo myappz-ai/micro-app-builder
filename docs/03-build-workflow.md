@@ -14,7 +14,8 @@ Every request, small or large, is one **round**. The round keeps the app safe, t
 6. look                preview screenshot at the END only (desktop, then phone, each journey)
 7. fix                 what looks wrong; look again until no design issues are left
 8. hand over           a short plain summary, always the last step, also when stopping early
-9. publish             only when the user says so: preview first, then confirm
+9. publish             only when the user says so, or has given standing approval to publish after you finish:
+                       preview first, confirm nobody else published a newer version, publish, then check the live link
 ```
 
 Good builders refuse changes until the request is noted for that app in this round; follow that even where the platform does not enforce it. A new request is a new round.
@@ -43,11 +44,12 @@ Template: `templates/handover-template.md`.
 
 ## Publishing
 
-- Publish **only when the user asks** in this conversation, never because work is finished.
-- **live status** says what is live and whether there are unpublished changes.
-- **publish** **without** confirm shows a preview (nothing changes). Show it, get a yes, then **publish** again with confirm.
+- The default is: publish **only when the user asks** in this conversation. Do not publish just because work is finished, unless they have given **standing approval** to publish after you finish and verify.
+- When they have asked, or that standing approval is in place, **always publish** after the work is verified. Do not leave finished work unpublished.
+- **live status** says what is live and whether there are unpublished changes. If someone else has already published a newer version, read again, rebase your work if needed, and only then publish.
+- **publish** **without** confirm shows a preview (nothing changes). Show it, get a yes (skip this only when standing approval already covers this round), then **publish** again with confirm.
 - If the answer says sub-account data needs approval, nothing went live: the owner approves the listed queries in the app builder's Publish screen, then you publish again.
-- After publishing, open the live link and confirm the change is there.
+- After publishing, open the live link, confirm it returns a normal page (not an error), and that the new bundle is being served. A publish creates a new internal id; tabs left open on the old id get HTTP 423, so the app must reload itself once (`24-self-healing-runtime.md`).
 
 ## Rollback
 
