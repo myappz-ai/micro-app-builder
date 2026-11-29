@@ -7,7 +7,7 @@ Use **platform storage** (the account's file library) for files people must stre
 Typical limits (confirm the live limits in your platform add-on):
 
 | Kind | Typical types | Typical limit |
-|---|---|
+|---|---|---|
 | Documents and images | `pdf`, `png`, `jpg`, `jpeg`, `webp` | about 25 MB |
 | Video | `mp4`, `mov` | about 100 MB |
 
