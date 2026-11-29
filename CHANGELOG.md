@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.6.0 (2026-11-29)
+
+- New docs 23 to 26, from a live member portal and home-screen app: smart launch and screen memory, self-healing styling and stale-publish reload, file uploads, and mobile / PWA / embedded polish.
+- Data layer and dedup: `owner` lists are per browser session (upsert by a stable id or email, merge on read); public rows can only be changed by the visitor who created them (append-only log for shared admin content); unique membership numbers are claimed once and never reused.
+- Build and publish: when the person has asked (or given standing approval), always publish after verifying; check that nobody published a newer version; confirm the live link; apps must recover from HTTP 423 and from a CSS host that failed to load.
+- Sign-in, UI and metadata: slim mobile sign-up, homepage calls to action that lead with a free entry, hide the install toast on auth and admin screens, `apple-touch-icon` and title on every route, automatic retries and a Try again on every section.
+
 ## 1.5.0 (2026-11-26)
 
 - License is now MIT for the whole playbook, so partners can rebrand and resell it. Copies keep the copyright and permission notice.
