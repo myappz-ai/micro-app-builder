@@ -56,6 +56,8 @@ Until then: share the link with a short line of text, or share the image itself.
 
 - Favicon: a simplified mark (thicker strokes, fewer details) that reads at 16 to 32 px. SVG preferred.
 - App icon (home screen): the full mark on its colour square, 512 x 512 PNG.
+- Set `apple-touch-icon` and a real document `<title>` on **every** route, not only the home page, so "Add to Home Screen" saves the right name and icon (`26-mobile-pwa-and-embedded.md`).
+- The web-app manifest's start URL should be the custom domain (or the live app URL). If it still points at the platform's default host, opening the installed icon can land on the wrong site: report that as a platform gap; app code cannot fix the manifest.
 - The platform currently serves a shared `/favicon.svg`; a per-app favicon is part of the same platform fix.
 
 ## Logo

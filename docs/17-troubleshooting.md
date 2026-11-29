@@ -47,3 +47,17 @@ Every problem met while building and running Ads Hub, with its cause and fix.
 |---|---|---|
 | Zoom sessions stop appearing | Platform Zoom sync stopped | Reconnect Zoom in the sub-account's integrations, or upload the attendee report CSV |
 | A connector named for one business shows another's data | Connector points to a different sub-account | Check `connect_url` in **integration status**; rename connectors |
+| The same person appears several times in a members or students list | `owner` collections are scoped per browser session, so each new session inserted a new row | Upsert by a stable ref or email fingerprint, merge on read, then clean leftovers (`05-data-layer.md`, `11-dedup-and-data-quality.md`) |
+| Staff cannot edit a course or lecture another admin created | Public rows can only be changed by the visitor who created them | Append a new event row and merge on load; do not patch the other visitor's document |
+
+## Published apps, styling and home-screen apps
+
+| What you see | Cause | Fix |
+|---|---|---|
+| The live app is raw unstyled text and icons | The utility CSS loaded from one public CDN and that request failed on the phone's network | Ship a `styleGuard` that checks computed styles, loads fallback hosts without a reload, and does one guarded reload if every host fails (`24-self-healing-runtime.md`) |
+| "This app is not published right now" (HTTP 423) on a phone or an old tab | A new publish created a new internal id; this tab is still on the previous one | Detect 423 globally, show "App was just updated", and reload once with loop protection (`24-self-healing-runtime.md`) |
+| A section spins or stays on a grey skeleton forever | The read failed and there is no error state or retry | After a short wait, show a friendly error and Try again, and retry automatically (`08-ui-ux-design.md`, `24-self-healing-runtime.md`) |
+| "Install this app" covers a sign-up button or the bottom tab bar | A platform-injected install card sits at the bottom; on iPhone it is not a real install button | Hide it on sign-up, login, admin and embedded screens; lift it above tab bars elsewhere; tell people to use Share, then Add to Home Screen (`26-mobile-pwa-and-embedded.md`) |
+| A signed-in member reopens the app and lands on the public website | The home URL always rendered the marketing site | Smart launch: splash, then the last portal screen or member Home (`23-smart-launch-and-screen-memory.md`) |
+| The installed icon opens the platform's default host, not the custom domain | The web-app manifest start URL is not the custom domain | Report as a platform gap; app code cannot fix the manifest (`12-metadata-branding-sharing.md`, `26-mobile-pwa-and-embedded.md`) |
+| A member is logged out only inside the phone app's iframe | iPhone iframes can drop the session | Use a top-level webview, not an iframe (`26-mobile-pwa-and-embedded.md`) |

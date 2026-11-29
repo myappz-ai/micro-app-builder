@@ -56,6 +56,17 @@ A published app runs only queries the owner approved. The **shape** of every spe
 2. Confirm with an **app data query** that saving works.
 3. Keep documents small. For large lists, split into parts (Ads Hub stores Zoom attendees 250 per document as compact arrays).
 
+### Ownership, upserts and shared edits
+
+These rules exist because a live member app created a new profile for the same person every time they opened a new browser session.
+
+- **`owner` lists are scoped to the current browser visitor**, not to the person's email or account. A new session looks like a new person. A naive insert creates a duplicate row for the same email. **Upsert** by a stable ref first, then by a normalised email fingerprint (lower-cased, trimmed). On read, merge duplicates so lists show one entry per person even if old extra rows still exist.
+- **`public` rows can usually be edited or deleted only by the visitor who created them.** Staff in another session cannot patch someone else's course or lecture row. For multi-admin content, use an **append-only log**: each change is a new row written by the current visitor; the client merges by id and time (last event wins). A delete is a tombstone event, not a delete of another visitor's document.
+- **Unique sequential ids** (membership numbers such as `CLUB-000001`): claim them in a shared `public` collection. The first successful write of a number wins. Never reuse a number, even if the member leaves.
+- Cleaning leftover `owner` duplicates may be refused when they belong to other sessions. Merge on read first, then try a careful cleanup, and record why any delete fails. If deletes are blocked, the owner can remove leftover rows in the app builder's data tab.
+
+See `11-dedup-and-data-quality.md`.
+
 ## Platform actions
 
 - Find with **search platform actions** in plain words; use only names it returned, written out in full.

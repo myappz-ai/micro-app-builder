@@ -62,6 +62,10 @@ It downloads the whole playbook as one PDF, always from the latest release (buil
 | 19 | [Prompts](docs/19-prompts.md) | Starter prompt and ready prompts for each stage |
 | 20 | [One prompt to a finished app](docs/20-one-prompt-to-app.md) | Describe the app in one paragraph; the AI discovers and connects every source through the Connector Hub, bridges phone-only data, builds and hands over |
 | 21 | [Integration routes](docs/21-integration-routes.md) | Connector Hub first (sign-in redirect and back), direct API with server-side secrets, MCP for the AI; how to choose |
+| 23 | [Smart launch and screen memory](docs/23-smart-launch-and-screen-memory.md) | Remember the member's last screen; signed-in launches skip the public site; escape hatch for "View website" |
+| 24 | [Self-healing runtime](docs/24-self-healing-runtime.md) | CSS fallback when a CDN fails, auto-reload after a publish (HTTP 423), section retries |
+| 25 | [File uploads](docs/25-file-uploads.md) | Platform storage for video, images and PDFs; chunked app-data fallback for other types |
+| 26 | [Mobile, PWA and embedded apps](docs/26-mobile-pwa-and-embedded.md) | Phone sign-up and login, homepage calls to action, install prompt, webview and iframe mode |
 
 Templates: [project instructions](templates/project-instructions.md), [feature checklist](templates/feature-checklist.md), [hand-over note](templates/handover-template.md), [connector check](templates/connector-check.md).
 
@@ -72,12 +76,12 @@ Templates: [project instructions](templates/project-instructions.md), [feature c
 1. **Platform first.** If the platform already has the module or action, use it. App data only for what nothing else covers.
 2. **Real data only.** Never type numbers into code, never show sample numbers as real.
 3. **One small change at a time.** Read the file, change exactly what is asked, let the build check pass, then the next change.
-4. **Every data block has four states:** loading, empty, error with retry, content.
+4. **Every data block has four states:** loading, empty, error with retry, content. Failed reads retry on their own; never leave an endless skeleton.
 5. **Mobile and desktop from the start**, checked at 375 px and 1440 px.
 6. **Never count twice.** Deduplicate people by email or phone, take the largest of overlapping counts, never their sum.
 7. **Never handle secrets in chat.** Tokens and passwords are typed by the owner into the right box, never pasted to the AI.
 8. **Ask before changing anything in a connected app** (messages, posts, deletes, settings).
-9. **Publish only when asked**, and always preview first.
+9. **Publish only when asked** (or when the person has given standing approval to publish after you finish). Always preview first, check that nobody published a newer version, then publish, then confirm the live link.
 10. **Hand over honestly:** what works, what data it uses, what is a placeholder, what is still open.
 
 ---

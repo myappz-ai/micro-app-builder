@@ -36,6 +36,9 @@ Duplicates break trust faster than anything else in a business app. Every rule b
 - Every status change of a prospect is **logged** (`call_log`) with who did it and when, so performance is credited correctly and history is never lost.
 - Deleting is explicit (a "Delete session" with confirmation), never a side effect.
 - Personal caches in `owner` collections, shared work lists in `public` ones.
+- **`owner` collections follow the browser session**, not the email. Upsert by a stable ref, then by a normalised email fingerprint, and merge on read so one person never appears twice. See `05-data-layer.md`.
+- Unique membership numbers live in a shared `public` collection: first claim wins, and a number is never reused.
+- When staff in different sessions must edit the same public content, append a new event row and merge on load. Do not try to patch another visitor's row.
 
 ## Code hygiene: no duplicated logic
 

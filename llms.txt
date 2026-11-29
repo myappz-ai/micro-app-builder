@@ -9,3 +9,7 @@ Start with the single-file playbook. It contains every doc and template below.
 - [Project instructions](https://raw.githubusercontent.com/myappz-ai/micro-app-builder/main/templates/project-instructions.md): rules for every chat
 - [One prompt to a finished app](https://raw.githubusercontent.com/myappz-ai/micro-app-builder/main/docs/20-one-prompt-to-app.md)
 - [Integration routes](https://raw.githubusercontent.com/myappz-ai/micro-app-builder/main/docs/21-integration-routes.md)
+- [Smart launch and screen memory](https://raw.githubusercontent.com/myappz-ai/micro-app-builder/main/docs/23-smart-launch-and-screen-memory.md)
+- [Self-healing runtime](https://raw.githubusercontent.com/myappz-ai/micro-app-builder/main/docs/24-self-healing-runtime.md)
+- [File uploads](https://raw.githubusercontent.com/myappz-ai/micro-app-builder/main/docs/25-file-uploads.md)
+- [Mobile, PWA and embedded apps](https://raw.githubusercontent.com/myappz-ai/micro-app-builder/main/docs/26-mobile-pwa-and-embedded.md)
