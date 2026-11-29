@@ -39,7 +39,7 @@ Every problem met while building and running Ads Hub, with its cause and fix.
 |---|---|---|
 | WhatsApp shows no title, description or thumbnail | Server sends empty OG tags; crawlers do not run JavaScript | Platform must fill OG tags server-side (`12-metadata-branding-sharing.md`) |
 | Custom domain shows "403 Not Available" though Settings says Verified | Domain not routed to the app by the host | Check the domain is attached to this app and the CNAME target matches; ask the platform team |
-| Old name still in the browser tab | app name in Settings not changed | Settings, General, Name |
+| Old name still in the browser tab | App name in Settings not changed | Settings, General, Name |
 
 ## Data sources
 
