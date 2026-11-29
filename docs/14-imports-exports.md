@@ -51,3 +51,7 @@ The Daily log has "Copy for WhatsApp": a short text summary of the day (spend, r
 ## Share to Slack
 
 Connectors page: a preview of the message, a channel field, and a confirm dialog ("This sends a real message as the connected Slack account"). Runs Slack **send message** through a **Connector Hub change**, shown only when Slack is connected. Handles done, waiting for approval and refused.
+
+## Other file uploads
+
+CSV import is only one kind of upload. For course videos, images, PDFs, audio and similar files, use platform storage first and a chunked app-data fallback only when storage refuses the type. See `25-file-uploads.md`.

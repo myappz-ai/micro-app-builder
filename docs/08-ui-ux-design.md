@@ -18,9 +18,9 @@ The bar: an app people would pay for, not a template. For a work app (dashboards
 
 ## Every data block has four states
 
-1. **Loading:** a skeleton, at most about 8 seconds, then the error state. Never an endless spinner.
+1. **Loading:** a skeleton, at most about 8 seconds, then the error state. Never an endless spinner or an endless grey skeleton.
 2. **Empty:** one friendly sentence and the next step ("No sessions yet. Upload the Zoom report after the webinar.").
-3. **Error:** the platform's own words and a Try again. Keep the last numbers on screen if there are any.
+3. **Error:** the platform's own words and a Try again. Keep the last numbers on screen if there are any. Also retry failed reads automatically a few times (for example at 5, 10, 15 and 20 seconds). See `24-self-healing-runtime.md`.
 4. **Content.**
 
 ## Numbers
@@ -54,6 +54,16 @@ Search, status chips, sort, clickable rows, one "..." menu per row. Long names t
 ## Copy
 
 Plain words, written for this business. Say what the thing does and what to do next. No jargon, no internal tool or vendor names (always "Connector Hub"). No em dashes in materials written for the owner.
+
+## Member apps and marketing pages
+
+Work dashboards (Ads Hub) use a sidebar and a sticky header. A public website plus a signed-in member area has a different job:
+
+- The public homepage's main button should be the lowest-friction free entry, not only an enquiry form (`26-mobile-pwa-and-embedded.md`).
+- Hide filter bars when there are only a few items (for example three or fewer).
+- Use a compact composer that expands on tap, not a large empty box.
+- Deep screens get one crisp title and a header back chevron.
+- Sign-up and login on a phone need a branded hero, not a bare form (`10-auth-and-access.md`, `26-mobile-pwa-and-embedded.md`).
 
 ## The design check after every look
 

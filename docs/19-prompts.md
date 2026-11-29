@@ -72,7 +72,18 @@ check in docs/08-ui-ux-design.md, fix them one by one, and show me before/after.
 ## Publish
 
 ```
-Publish <app>. Show me the preview of what goes live first.
+Publish <app>. Show me the preview of what goes live first. Check that nobody has published a
+newer version, then publish, and confirm the live link loads the new bundle.
+```
+
+## Member portal or home-screen app
+
+```
+This app is a public website plus a signed-in member area (and a home-screen / PWA app).
+Follow PLAYBOOK.md docs 23 to 26: remember the last portal screen, never flash the marketing
+site to a signed-in member, heal missing CSS and HTTP 423 after a publish, use platform
+storage for uploads, and make phone sign-up, login and the homepage feel like a real app.
+Publish when I ask, or when I have given standing approval to publish after you finish.
 ```
 
 ## Rename or rebrand
