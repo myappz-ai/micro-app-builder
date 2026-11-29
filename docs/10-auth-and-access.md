@@ -1,8 +1,10 @@
 # 10. Sign-in and access
 
-## The app opens on its login screen
+## How the app opens
 
-Any app with accounts opens on the **login screen**, never a public page. On every load check `app.auth.user()` first and go straight in if the person is already signed in. Never make someone sign in again because they came back.
+**Internal tools and dashboards** (no public marketing site) open on the **login screen**, never a public page. On every load check `app.auth.user()` first and go straight in if the person is already signed in. Never make someone sign in again because they came back.
+
+**A public website plus a signed-in member area** is different. Signed-out visitors see the marketing site. Signed-in members who open the home URL, or the installed app, see a short branded splash (never a flash of the marketing site) and then their last portal screen, or member Home if there is none yet. See `23-smart-launch-and-screen-memory.md`.
 
 ## The pieces (all ready-made, never hand-built)
 
@@ -32,8 +34,9 @@ export function AuthGate({ children }) {
 Rules:
 
 - One call per button: sign-up form calls `signUp`, sign-in calls `signIn`. Never chain them to hide an error.
-- Show the error text as is ("The password must be 8 to 72 characters.").
-- After success, move off the form with `history.pushState` so the browser offers to save the password.
+- Show the error text as is ("The password must be 8 to 72 characters."), **above the main button** so it is still on screen.
+- After success, move off the form with `history.pushState` so the browser offers to save the password. New sign-ups should land in the core experience (for example the first lesson or member Home), not back on the marketing site.
+- Sign-up on a phone is three fields: Full name, Email, Password. Keep phone optional, or collect it later inside the portal. Do not show a "Weak" password badge before the person has typed. Details: `26-mobile-pwa-and-embedded.md`.
 - Busy state on the button, show/hide password, Enter submits, focus on the first field.
 - Never write a password, admin login or key into code. Browser code is public.
 
