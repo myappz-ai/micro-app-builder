@@ -36,6 +36,8 @@ The definition of done. Every line ends as: **Platform** (done with a platform m
 - [ ] Every link checked
 - [ ] Desktop and phone pictures; design issues empty
 - [ ] One or two numbers compared with the source, same timezone
-- [ ] No duplicates (people, counts, actions)
-- [ ] Name, description, metadata set
+- [ ] No duplicates (people, counts, actions); owner lists upserted and merged
+- [ ] Name, description, metadata set; apple-touch-icon and title on every route
+- [ ] Every section has loading, empty, error with Try again, and automatic retries
+- [ ] If this is a member portal or home-screen app: last-screen launch, styleGuard, 423 reload, install toast hidden on auth screens (docs 23 to 26)
 - [ ] Hand-over written
