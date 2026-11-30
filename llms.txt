@@ -14,6 +14,9 @@ Start with the single-file playbook. It contains every doc and template below.
 - [Self-healing runtime](https://raw.githubusercontent.com/myappz-ai/micro-app-builder/main/docs/24-self-healing-runtime.md)
 - [File uploads](https://raw.githubusercontent.com/myappz-ai/micro-app-builder/main/docs/25-file-uploads.md)
 - [Mobile, PWA and embedded apps](https://raw.githubusercontent.com/myappz-ai/micro-app-builder/main/docs/26-mobile-pwa-and-embedded.md)
+- [WhatsApp campaigns and automations](https://raw.githubusercontent.com/myappz-ai/micro-app-builder/main/docs/22-messaging-campaigns-and-automations.md)
+- [Money, staff and HR](https://raw.githubusercontent.com/myappz-ai/micro-app-builder/main/docs/27-money-staff-and-hr.md)
+- [Case study: an app built in rounds](https://raw.githubusercontent.com/myappz-ai/micro-app-builder/main/docs/28-case-study-gym-hub.md)
 
 ## Every doc
 
@@ -41,7 +44,10 @@ If you cannot open the single file, read these in order. Together they are the s
 - [docs/19-prompts.md](https://raw.githubusercontent.com/myappz-ai/micro-app-builder/main/docs/19-prompts.md)
 - [docs/20-one-prompt-to-app.md](https://raw.githubusercontent.com/myappz-ai/micro-app-builder/main/docs/20-one-prompt-to-app.md)
 - [docs/21-integration-routes.md](https://raw.githubusercontent.com/myappz-ai/micro-app-builder/main/docs/21-integration-routes.md)
+- [docs/22-messaging-campaigns-and-automations.md](https://raw.githubusercontent.com/myappz-ai/micro-app-builder/main/docs/22-messaging-campaigns-and-automations.md)
 - [docs/23-smart-launch-and-screen-memory.md](https://raw.githubusercontent.com/myappz-ai/micro-app-builder/main/docs/23-smart-launch-and-screen-memory.md)
 - [docs/24-self-healing-runtime.md](https://raw.githubusercontent.com/myappz-ai/micro-app-builder/main/docs/24-self-healing-runtime.md)
 - [docs/25-file-uploads.md](https://raw.githubusercontent.com/myappz-ai/micro-app-builder/main/docs/25-file-uploads.md)
 - [docs/26-mobile-pwa-and-embedded.md](https://raw.githubusercontent.com/myappz-ai/micro-app-builder/main/docs/26-mobile-pwa-and-embedded.md)
+- [docs/27-money-staff-and-hr.md](https://raw.githubusercontent.com/myappz-ai/micro-app-builder/main/docs/27-money-staff-and-hr.md)
+- [docs/28-case-study-gym-hub.md](https://raw.githubusercontent.com/myappz-ai/micro-app-builder/main/docs/28-case-study-gym-hub.md)

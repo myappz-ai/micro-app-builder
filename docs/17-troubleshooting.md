@@ -61,3 +61,16 @@ Every problem met while building and running Ads Hub, with its cause and fix.
 | A signed-in member reopens the app and lands on the public website | The home URL always rendered the marketing site | Smart launch: splash, then the last portal screen or member Home (`23-smart-launch-and-screen-memory.md`) |
 | The installed icon opens the platform's default host, not the custom domain | The web-app manifest start URL is not the custom domain | Report as a platform gap; app code cannot fix the manifest (`12-metadata-branding-sharing.md`, `26-mobile-pwa-and-embedded.md`) |
 | A member is logged out only inside the phone app's iframe | iPhone iframes can drop the session | Use a top-level webview, not an iframe (`26-mobile-pwa-and-embedded.md`) |
+
+## Dates, build check and speed
+
+| What you see | Cause | Fix |
+|---|---|---|
+| Between midnight and 5:30 AM (India) the app shows yesterday's date, and a "next day" is the same day | `new Date().toISOString().slice(0, 10)` gives the UTC date, and `addDays` built on it shifts too | Build the date from local parts: `` `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}` `` and use it for today, adding days and month lists |
+| Every save fails with "X is used but never defined" | The code and its import were saved in separate edits, and the build check runs on each save | Add the import in the same save as the code, or save the import first |
+| "Use Table, not a raw table" on a file that has no table in its JSX | The build check also reads HTML inside template strings (for example a downloadable payslip) | Build such downloads with simple divs and flex rows |
+| "A list item made in .map() has no key" on an array of icons | JSX elements placed in an array literal count as a list | Give each element a `key` |
+| Every tab is slow and downloads the same data again | Each screen reads its own copy of the list | One shared request per list, cleared on writes (`13-sync-performance-caching.md`) |
+| A WhatsApp workflow cannot be created | A `send_waba` step names a template that does not exist or is not approved yet | Submit the template first and turn the workflow on after approval (`22-messaging-campaigns-and-automations.md`) |
+| A campaign shows "Waiting for approval" and nothing is sent | Bulk sends always wait for the owner in the approvals inbox | Tell the owner where to approve; never show "sent" before the platform says so |
+

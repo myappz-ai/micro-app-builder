@@ -41,6 +41,21 @@ A signed-in member may still want to read the public site (a "View website" or "
 
 While `app.auth.user()` is still resolving, a signed-in launch of `/` must not paint the marketing homepage even for a frame. Show a small branded splash (`role="status"`) and only then route. A flash of the public site feels like a bug and looks unprofessional in a home-screen app.
 
+## Skip the wait for a known person
+
+Checking the session takes a network round trip. For a person who was signed in last time, do not wait for it:
+
+- After every successful check, save a small copy of the signed-in person (id, name, email, role) in `localStorage`.
+- On launch, if that copy exists, render their area at once (and start loading that area's code), then check the session in the background.
+- If the check says the session ended, switch to sign-in. If the check fails because of the network, keep the person where they are.
+- Sign out removes the copy together with the saved screen and any cached data.
+
+This works for internal tools too: an owner who opens the dashboard every morning sees it immediately.
+
+## Screens without routes
+
+Many apps switch screens with tabs inside one page rather than URLs. Apply the same memory: save the last tab per person (tagged with their id), restore it on launch only if that tab is still allowed for their role, and fall back to their default screen.
+
 ## Internal tools are different
 
 A closed dashboard with no public marketing site still follows `10-auth-and-access.md`: open on the login screen, and go straight in if the person is already signed in. Do not invent a public homepage for an internal tool.

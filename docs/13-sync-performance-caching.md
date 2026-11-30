@@ -43,3 +43,22 @@ cacheSet(key, value) → all three layers (server copy debounced 1.5 s,
 - A thin progress bar under the header while refreshing.
 - Big lists paged ("Load more") rather than loaded whole.
 - The page builder and other heavy parts load only on the screens that need them.
+
+## Load only what the screen needs
+
+- Split the app by area: sign-in, owner screens and member screens are separate downloads, and each heavy tab (reports, campaigns, HR) is its own small download. A member never downloads the owner's screens.
+- Start downloading the right area **while sign-in is still being checked** (from the last known role), and fetch the other tabs when the browser is idle (`requestIdleCallback`, or a short timeout as a fallback), so switching tabs stays instant.
+- Show a small skeleton while a tab's code arrives. Keep a branded splash for the very first paint (`23-smart-launch-and-screen-memory.md`).
+
+## One request per list, cleared on every write
+
+- Screens that need the same list (members, subscriptions, leads...) share **one** request and reuse its answer for a short time (around 20 seconds). Without this, every tab downloads the same 1,000 rows again.
+- Clear that list's memory the moment anything in it is added, changed or removed from this app (wrap the collection's insert, update and remove once), so the next read is fresh and nobody sees stale data after their own edit.
+- If a read fails, drop it from memory so the next screen tries again.
+
+## Instant paint from the last answer
+
+- On the owner's and staff device, keep the last answer of each list in `localStorage`, show it immediately on the next visit, and refresh quietly. Show the skeleton only on the very first visit.
+- On a member's phone, keep **only that member's own rows** (their plan, workouts, meal plan) under a key that includes their id. Never store everyone's rows on a member's device, even when the collection is readable.
+- **Sign out clears every cache key** of the app on that device.
+
