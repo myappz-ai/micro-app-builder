@@ -17,6 +17,9 @@ Start with the single-file playbook. It contains every doc and template below.
 - [WhatsApp campaigns and automations](https://raw.githubusercontent.com/myappz-ai/micro-app-builder/main/docs/22-messaging-campaigns-and-automations.md)
 - [Money, staff and HR](https://raw.githubusercontent.com/myappz-ai/micro-app-builder/main/docs/27-money-staff-and-hr.md)
 - [Case study: an app built in rounds](https://raw.githubusercontent.com/myappz-ai/micro-app-builder/main/docs/28-case-study-gym-hub.md)
+- [Rate limits and the request budget (mandatory for every app)](https://raw.githubusercontent.com/myappz-ai/micro-app-builder/main/docs/29-rate-limits-and-request-budget.md)
+- [Pre-publish performance review (manual)](https://raw.githubusercontent.com/myappz-ai/micro-app-builder/main/docs/30-pre-publish-performance-review.md)
+- [Request gate template](https://raw.githubusercontent.com/myappz-ai/micro-app-builder/main/templates/request-gate.ts) and [safe storage template](https://raw.githubusercontent.com/myappz-ai/micro-app-builder/main/templates/safe-storage.ts)
 
 ## Every doc
 
@@ -51,3 +54,5 @@ If you cannot open the single file, read these in order. Together they are the s
 - [docs/26-mobile-pwa-and-embedded.md](https://raw.githubusercontent.com/myappz-ai/micro-app-builder/main/docs/26-mobile-pwa-and-embedded.md)
 - [docs/27-money-staff-and-hr.md](https://raw.githubusercontent.com/myappz-ai/micro-app-builder/main/docs/27-money-staff-and-hr.md)
 - [docs/28-case-study-gym-hub.md](https://raw.githubusercontent.com/myappz-ai/micro-app-builder/main/docs/28-case-study-gym-hub.md)
+- [docs/29-rate-limits-and-request-budget.md](https://raw.githubusercontent.com/myappz-ai/micro-app-builder/main/docs/29-rate-limits-and-request-budget.md)
+- [docs/30-pre-publish-performance-review.md](https://raw.githubusercontent.com/myappz-ai/micro-app-builder/main/docs/30-pre-publish-performance-review.md)

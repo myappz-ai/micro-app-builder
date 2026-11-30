@@ -69,8 +69,10 @@ It downloads the whole playbook as one PDF, always from the latest release (buil
 | 26 | [Mobile, PWA and embedded apps](docs/26-mobile-pwa-and-embedded.md) | Phone sign-up and login, homepage calls to action, install prompt, webview and iframe mode |
 | 27 | [Money, staff and HR](docs/27-money-staff-and-hr.md) | Payments with orders, owner / staff / member layouts, staff self-service by email, HR and payroll in app data, QR check-in |
 | 28 | [Case study: Gym Hub](docs/28-case-study-gym-hub.md) | A full app grown one round at a time: how the owner worked, the rounds, the bugs worth knowing |
+| 29 | [Rate limits and the request budget](docs/29-rate-limits-and-request-budget.md) | Mandatory for every app: 6 requests per screen, one request gate, no jobs on page open, safe storage, platform-team recommendations |
+| 30 | [Pre-publish performance review](docs/30-pre-publish-performance-review.md) | The manual review a person runs before publish: Network tab counts, 60 s idle, preview and incognito, slow and offline, code search, sign-off |
 
-Templates: [project instructions](templates/project-instructions.md), [feature checklist](templates/feature-checklist.md), [hand-over note](templates/handover-template.md), [connector check](templates/connector-check.md).
+Templates: [project instructions](templates/project-instructions.md), [feature checklist](templates/feature-checklist.md), [hand-over note](templates/handover-template.md), [connector check](templates/connector-check.md), [performance review checklist](templates/performance-review-checklist.md). Code to copy: [request gate](templates/request-gate.ts), [safe storage](templates/safe-storage.ts).
 
 ---
 
@@ -79,7 +81,7 @@ Templates: [project instructions](templates/project-instructions.md), [feature c
 1. **Platform first.** If the platform already has the module or action, use it. App data only for what nothing else covers.
 2. **Real data only.** Never type numbers into code, never show sample numbers as real.
 3. **One small change at a time.** Read the file, change exactly what is asked, let the build check pass, then the next change.
-4. **Every data block has four states:** loading, empty, error with retry, content. Failed reads retry on their own; never leave an endless skeleton.
+4. **Every data block has four states:** loading, empty, error with retry, content. Failed reads retry through the one request gate; never leave an endless skeleton. Every screen stays within the request budget (doc 29) and passes the review in doc 30 before publish.
 5. **Mobile and desktop from the start**, checked at 375 px and 1440 px.
 6. **Never count twice.** Deduplicate people by email or phone, take the largest of overlapping counts, never their sum.
 7. **Never handle secrets in chat.** Tokens and passwords are typed by the owner into the right box, never pasted to the AI.
@@ -101,7 +103,7 @@ micro-app-builder/
   SECURITY.md               how to report a problem privately
   CODE_OF_CONDUCT.md        how we work together
   docs/                     one topic per file, read in order
-  templates/                project instructions, checklists, hand-over
+  templates/                project instructions, checklists, hand-over, request gate and safe storage code
   assets/                   example logo mark
   scripts/build_playbook.py rebuilds PLAYBOOK.md from docs/
   scripts/build_pdf.py      rebuilds App-Builder-Playbook.pdf
