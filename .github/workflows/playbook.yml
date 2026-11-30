@@ -44,3 +44,38 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh release upload "${{ github.event.release.tag_name }}" PLAYBOOK.md App-Builder-Playbook.pdf --clobber --repo "${{ github.repository }}"
+  # Keeps an always-current copy of PLAYBOOK.md (and the PDF) on the `dist` branch.
+  # Release downloads redirect to a file host that many AI fetch tools cannot open;
+  # raw.githubusercontent.com/.../dist/PLAYBOOK.md is a plain text URL they can read.
+  publish-dist:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: check-and-build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: playbook
+          path: build
+      - name: Publish PLAYBOOK.md to the dist branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir dist && cd dist
+          git init -q -b dist
+          cp ../build/PLAYBOOK.md ../build/App-Builder-Playbook.pdf .
+          cat > README.md <<'TXT'
+          # Built files (do not edit)
+
+          This branch is rebuilt by CI on every push to main. It holds the single-file playbook
+          for AI tools that read plain URLs:
+
+          https://raw.githubusercontent.com/${{ github.repository }}/dist/PLAYBOOK.md
+
+          Edit the files in docs/ and templates/ on main instead.
+          TXT
+          sed -i 's/^          //' README.md
+          git add -A
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -q -m "Build PLAYBOOK.md from ${GITHUB_SHA::7}"
+          git push -q -f "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git" dist

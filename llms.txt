@@ -4,7 +4,8 @@
 
 Start with the single-file playbook. It contains every doc and template below.
 
-- [PLAYBOOK.md](https://github.com/myappz-ai/micro-app-builder/releases/latest/download/PLAYBOOK.md): everything in one file (latest release)
+- [PLAYBOOK.md](https://raw.githubusercontent.com/myappz-ai/micro-app-builder/dist/PLAYBOOK.md): everything in one file, plain text, rebuilt on every change
+- [PLAYBOOK.md, release copy](https://github.com/myappz-ai/micro-app-builder/releases/latest/download/PLAYBOOK.md): the same file attached to the latest release, for people downloading by hand
 - [AGENTS.md](https://raw.githubusercontent.com/myappz-ai/micro-app-builder/main/AGENTS.md): where an AI agent starts
 - [Project instructions](https://raw.githubusercontent.com/myappz-ai/micro-app-builder/main/templates/project-instructions.md): rules for every chat
 - [One prompt to a finished app](https://raw.githubusercontent.com/myappz-ai/micro-app-builder/main/docs/20-one-prompt-to-app.md)
@@ -13,3 +14,34 @@ Start with the single-file playbook. It contains every doc and template below.
 - [Self-healing runtime](https://raw.githubusercontent.com/myappz-ai/micro-app-builder/main/docs/24-self-healing-runtime.md)
 - [File uploads](https://raw.githubusercontent.com/myappz-ai/micro-app-builder/main/docs/25-file-uploads.md)
 - [Mobile, PWA and embedded apps](https://raw.githubusercontent.com/myappz-ai/micro-app-builder/main/docs/26-mobile-pwa-and-embedded.md)
+
+## Every doc
+
+If you cannot open the single file, read these in order. Together they are the same content.
+
+- [docs/00-start-here.md](https://raw.githubusercontent.com/myappz-ai/micro-app-builder/main/docs/00-start-here.md)
+- [docs/01-platform-and-stack.md](https://raw.githubusercontent.com/myappz-ai/micro-app-builder/main/docs/01-platform-and-stack.md)
+- [docs/02-connectors.md](https://raw.githubusercontent.com/myappz-ai/micro-app-builder/main/docs/02-connectors.md)
+- [docs/03-build-workflow.md](https://raw.githubusercontent.com/myappz-ai/micro-app-builder/main/docs/03-build-workflow.md)
+- [docs/04-product-planning.md](https://raw.githubusercontent.com/myappz-ai/micro-app-builder/main/docs/04-product-planning.md)
+- [docs/05-data-layer.md](https://raw.githubusercontent.com/myappz-ai/micro-app-builder/main/docs/05-data-layer.md)
+- [docs/06-meta-ads-integration.md](https://raw.githubusercontent.com/myappz-ai/micro-app-builder/main/docs/06-meta-ads-integration.md)
+- [docs/07-meta-token-runbook.md](https://raw.githubusercontent.com/myappz-ai/micro-app-builder/main/docs/07-meta-token-runbook.md)
+- [docs/08-ui-ux-design.md](https://raw.githubusercontent.com/myappz-ai/micro-app-builder/main/docs/08-ui-ux-design.md)
+- [docs/09-responsive-and-accessibility.md](https://raw.githubusercontent.com/myappz-ai/micro-app-builder/main/docs/09-responsive-and-accessibility.md)
+- [docs/10-auth-and-access.md](https://raw.githubusercontent.com/myappz-ai/micro-app-builder/main/docs/10-auth-and-access.md)
+- [docs/11-dedup-and-data-quality.md](https://raw.githubusercontent.com/myappz-ai/micro-app-builder/main/docs/11-dedup-and-data-quality.md)
+- [docs/12-metadata-branding-sharing.md](https://raw.githubusercontent.com/myappz-ai/micro-app-builder/main/docs/12-metadata-branding-sharing.md)
+- [docs/13-sync-performance-caching.md](https://raw.githubusercontent.com/myappz-ai/micro-app-builder/main/docs/13-sync-performance-caching.md)
+- [docs/14-imports-exports.md](https://raw.githubusercontent.com/myappz-ai/micro-app-builder/main/docs/14-imports-exports.md)
+- [docs/15-verify-and-publish.md](https://raw.githubusercontent.com/myappz-ai/micro-app-builder/main/docs/15-verify-and-publish.md)
+- [docs/16-security-and-rules.md](https://raw.githubusercontent.com/myappz-ai/micro-app-builder/main/docs/16-security-and-rules.md)
+- [docs/17-troubleshooting.md](https://raw.githubusercontent.com/myappz-ai/micro-app-builder/main/docs/17-troubleshooting.md)
+- [docs/18-case-study-ads-hub.md](https://raw.githubusercontent.com/myappz-ai/micro-app-builder/main/docs/18-case-study-ads-hub.md)
+- [docs/19-prompts.md](https://raw.githubusercontent.com/myappz-ai/micro-app-builder/main/docs/19-prompts.md)
+- [docs/20-one-prompt-to-app.md](https://raw.githubusercontent.com/myappz-ai/micro-app-builder/main/docs/20-one-prompt-to-app.md)
+- [docs/21-integration-routes.md](https://raw.githubusercontent.com/myappz-ai/micro-app-builder/main/docs/21-integration-routes.md)
+- [docs/23-smart-launch-and-screen-memory.md](https://raw.githubusercontent.com/myappz-ai/micro-app-builder/main/docs/23-smart-launch-and-screen-memory.md)
+- [docs/24-self-healing-runtime.md](https://raw.githubusercontent.com/myappz-ai/micro-app-builder/main/docs/24-self-healing-runtime.md)
+- [docs/25-file-uploads.md](https://raw.githubusercontent.com/myappz-ai/micro-app-builder/main/docs/25-file-uploads.md)
+- [docs/26-mobile-pwa-and-embedded.md](https://raw.githubusercontent.com/myappz-ai/micro-app-builder/main/docs/26-mobile-pwa-and-embedded.md)
