@@ -7,7 +7,8 @@
 3. **Every link** the app sends people to passes a **link check** in this round.
 4. **Pictures at the end:** preview screenshots on desktop, then phone size, for every page and tab people use, with a test user behind the sign-in. Fix every design issue, look again until none are left.
 5. **Feature checklist** gone through item by item: done with a platform module, done with app data, or a named platform gap.
-6. **Numbers sanity:** compare one or two numbers on screen with the source (for example today's Meta spend from a direct Meta **Insights** (`GET /{ad-account}/insights`) read, today's registrations from `form_submissions`). Same timezone, same filters.
+6. **Request budget and performance review** (`29-rate-limits-and-request-budget.md`, `30-pre-publish-performance-review.md`): every call goes through the request gate, first paint 6 requests or fewer (public pages 2), warm revisit 0, no background burst in 60 seconds of idle, no job on page open. Report the numbers in the hand-over; a person signs off the review before publish.
+7. **Numbers sanity:** compare one or two numbers on screen with the source (for example today's Meta spend from a direct Meta **Insights** (`GET /{ad-account}/insights`) read, today's registrations from `form_submissions`). Same timezone, same filters.
 
 ## Publish
 

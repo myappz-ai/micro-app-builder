@@ -33,7 +33,8 @@ After you publish, tell the owner they may need to close and reopen a phone app 
 This sits on top of the four states in `08-ui-ux-design.md`:
 
 - Do not leave a grey skeleton up forever. After a short wait, show a friendly error and a **Try again** button.
-- Also retry failed reads automatically a few times (for example at 5, 10, 15 and 20 seconds). Keep the last good content on screen when you have it.
+- Retry failed reads through the app's one request gate (`templates/request-gate.ts`): at most 2 automatic retries with backoff and jitter, only for errors that can fix themselves (network, server errors, "Too many requests"). On "Too many requests" the whole app pauses for the time the platform asks (`Retry-After`), so sections never retry on their own timers. Writes never retry. See `29-rate-limits-and-request-budget.md`.
+- Keep the last good content on screen when you have it, with a small "Could not refresh" note.
 - Empty states in plain words, with the next step.
 - Never invent a success state over a failed read.
 

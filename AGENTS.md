@@ -7,6 +7,10 @@ You are helping someone build a micro app on [Your Platform] (any AI-friendly ap
 3. If the person describes an app in one paragraph, follow **[docs/20-one-prompt-to-app.md](docs/20-one-prompt-to-app.md)**.
 4. If the app is a public website plus a signed-in member area, or a home-screen (PWA) app, also read **[docs/23-smart-launch-and-screen-memory.md](docs/23-smart-launch-and-screen-memory.md)**, **[docs/24-self-healing-runtime.md](docs/24-self-healing-runtime.md)**, **[docs/25-file-uploads.md](docs/25-file-uploads.md)** and **[docs/26-mobile-pwa-and-embedded.md](docs/26-mobile-pwa-and-embedded.md)**.
 
+5. For **every** app, read **[docs/29-rate-limits-and-request-budget.md](docs/29-rate-limits-and-request-budget.md)** and **[docs/30-pre-publish-performance-review.md](docs/30-pre-publish-performance-review.md)**. Copy **[templates/request-gate.ts](templates/request-gate.ts)** and **[templates/safe-storage.ts](templates/safe-storage.ts)** into the app.
+
+**Hard rule: every build must pass the request budget and the performance review before publish.** Every data call goes through the request gate; a screen sends 6 requests or fewer on first paint (public pages 2) and none on a warm revisit; no bulk job starts on page open; storage goes through safe-storage. Report the measured numbers in the hand-over. Do not publish an app that fails, even with standing approval; tell the person what failed.
+
 Before building anything:
 
 - Check that you have the **app builder connector** and the **sub-account connector**. If either is missing, tell the person they need a sub-account and both connector links, and stop there. Never ask for passwords, tokens or keys.

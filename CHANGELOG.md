@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.8.0 (2026-12-01)
+
+- New doc 29, rate limits and the request budget, mandatory for every app: 6 requests or fewer on a screen's first paint (2 on public pages) and none on a warm revisit; one request gate for every call (3 in flight, no double reads, one global pause on "Too many requests" honouring `Retry-After`, reads retry at most twice with backoff and jitter, writes never); no bulk jobs on page open (a button, stop on the first refusal, last run kept in app data); safe storage with a memory fallback; tabs loaded on open, counts from the server, `queryMany`, paging, debounced search; `Promise.allSettled` for independent lists; keep the last good data; no timer under 60 seconds and none while hidden; build-time rules and a preview mode; recommendations for the platform team.
+- New doc 30, pre-publish performance review: the manual review a person runs before publish (Network tab counts, warm revisit, 60 seconds of idle, hidden tab, builder preview, slow and offline, a safe slow-down test, a code search for request-storm patterns), a result table and sign-off. One-page sheet in `templates/performance-review-checklist.md`.
+- New code templates: `templates/request-gate.ts` and `templates/safe-storage.ts`, included in `PLAYBOOK.md`.
+- AGENTS.md, project instructions and README: passing the request budget and the review is now a hard rule before publish.
+- Docs 08 and 24: the fixed 5, 10, 15, 20 second auto-retry is replaced by the request gate's backoff (it fought the "never retry rate limits" rule in docs 02, 05 and 13). Doc 15 adds the review to the checks before hand-over; doc 13 points to doc 29; doc 17 adds the "Too many requests" row.
+
 ## 1.7.0 (2026-12-01)
 
 - New doc 22, WhatsApp campaigns and automations: a template pack, the bulk campaign order (contact group, draft, schedule, owner approval), workflows started by CRM tags with ready recipes, and a daily sync for reminders that depend on dates.

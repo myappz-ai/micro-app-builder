@@ -20,7 +20,7 @@ The bar: an app people would pay for, not a template. For a work app (dashboards
 
 1. **Loading:** a skeleton, at most about 8 seconds, then the error state. Never an endless spinner or an endless grey skeleton.
 2. **Empty:** one friendly sentence and the next step ("No sessions yet. Upload the Zoom report after the webinar.").
-3. **Error:** the platform's own words and a Try again. Keep the last numbers on screen if there are any. Also retry failed reads automatically a few times (for example at 5, 10, 15 and 20 seconds). See `24-self-healing-runtime.md`.
+3. **Error:** the platform's own words and a Try again. Keep the last numbers on screen if there are any. Failed reads retry on their own through the app's one request gate: at most 2 times, with backoff and jitter, and the whole app pauses on "Too many requests" (honouring `Retry-After`). Never a fixed retry timer per section. See `29-rate-limits-and-request-budget.md` and `24-self-healing-runtime.md`.
 4. **Content.**
 
 ## Numbers
