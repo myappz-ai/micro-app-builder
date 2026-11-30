@@ -63,4 +63,4 @@ The same files work in ChatGPT Projects and co-work agents. Where a doc names a 
 
 ## How to read the rest
 
-Read 01 to 05 once; they explain the platform and the method. Then use the others as reference while building. `18-case-study-ads-hub.md` is the real example that ties it all together. For a public website plus a signed-in member area, or a home-screen app, also read 23 to 26.
+Read 01 to 05 once; they explain the platform and the method. Then use the others as reference while building. `18-case-study-ads-hub.md` is the real example that ties it all together. For a public website plus a signed-in member area, or a home-screen app, also read 23 to 26. For WhatsApp campaigns and automations read 22; for payments, staff roles and HR read 27. `28-case-study-gym-hub.md` shows an app grown one request at a time.

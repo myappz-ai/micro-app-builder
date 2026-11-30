@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.7.0 (2026-12-01)
+
+- New doc 22, WhatsApp campaigns and automations: a template pack, the bulk campaign order (contact group, draft, schedule, owner approval), workflows started by CRM tags with ready recipes, and a daily sync for reminders that depend on dates.
+- New doc 27, money, staff and HR: payments with app orders where only the platform marks an order paid, owner / staff / member layouts from one sign-in, staff self-service matched by login email, HR and payroll in app data because HR modules are closed to apps, and QR check-in.
+- New doc 28, case study Gym Hub: an app grown one request at a time, how the owner worked, the rounds and the bugs worth knowing.
+- Speed (13): load each area and tab only when needed and prefetch the rest when idle; one shared request per list, cleared on every write; cache only a member's own rows on their phone; clear every cache on sign-out.
+- Smart launch (23): show a known person's area at once from a saved copy of the session and check it in the background; screen memory for apps that switch screens with tabs.
+- Troubleshooting (17): the UTC date bug from `toISOString()`, build-check surprises (imports in a separate save, HTML in strings read as raw tables, keys for arrays of icons), WhatsApp workflow and campaign approvals.
+- Verify (15): test links meant for AI tools with an AI fetch tool; release downloads fail for many agents.
+- The single-file `PLAYBOOK.md` is also published to the `dist` branch on every push to `main`, so AI tools can read it at a plain URL. `llms.txt` and `AGENTS.md` point there and list every doc as a fallback.
+
 ## 1.6.0 (2026-11-29)
 
 - New docs 23 to 26, from a live member portal and home-screen app: smart launch and screen memory, self-healing styling and stale-publish reload, file uploads, and mobile / PWA / embedded polish.

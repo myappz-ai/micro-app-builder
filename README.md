@@ -32,7 +32,7 @@ It downloads the whole playbook as one PDF, always from the latest release (buil
 | **Any co-work / browser agent** | Give it `PLAYBOOK.md` and say "Read this, then follow the starter prompt." Agents without app builder tools use the browser steps in each doc. |
 | **A developer** | Read the docs in order. `docs/18-case-study-ads-hub.md` shows every decision in a real app. |
 
-`PLAYBOOK.md` is every file in `docs/` joined into one, so a single upload carries everything. CI builds it and the PDF for every release and attaches both to the release (or run `python3 scripts/build_playbook.py` locally). They are not committed to the repository.
+`PLAYBOOK.md` is every file in `docs/` joined into one, so a single upload carries everything. CI builds it and the PDF on every push to `main`, keeps an always-current copy on the `dist` branch (plain text link for AI tools: `https://raw.githubusercontent.com/myappz-ai/micro-app-builder/dist/PLAYBOOK.md`), and attaches both to each release (or run `python3 scripts/build_playbook.py` locally). They are not committed to `main`.
 
 ---
 
@@ -62,10 +62,13 @@ It downloads the whole playbook as one PDF, always from the latest release (buil
 | 19 | [Prompts](docs/19-prompts.md) | Starter prompt and ready prompts for each stage |
 | 20 | [One prompt to a finished app](docs/20-one-prompt-to-app.md) | Describe the app in one paragraph; the AI discovers and connects every source through the Connector Hub, bridges phone-only data, builds and hands over |
 | 21 | [Integration routes](docs/21-integration-routes.md) | Connector Hub first (sign-in redirect and back), direct API with server-side secrets, MCP for the AI; how to choose |
+| 22 | [WhatsApp campaigns and automations](docs/22-messaging-campaigns-and-automations.md) | Template pack, bulk campaigns (group, draft, schedule, approval), workflows started by CRM tags, daily sync for time-based reminders |
 | 23 | [Smart launch and screen memory](docs/23-smart-launch-and-screen-memory.md) | Remember the member's last screen; signed-in launches skip the public site; escape hatch for "View website" |
 | 24 | [Self-healing runtime](docs/24-self-healing-runtime.md) | CSS fallback when a CDN fails, auto-reload after a publish (HTTP 423), section retries |
 | 25 | [File uploads](docs/25-file-uploads.md) | Platform storage for video, images and PDFs; chunked app-data fallback for other types |
 | 26 | [Mobile, PWA and embedded apps](docs/26-mobile-pwa-and-embedded.md) | Phone sign-up and login, homepage calls to action, install prompt, webview and iframe mode |
+| 27 | [Money, staff and HR](docs/27-money-staff-and-hr.md) | Payments with orders, owner / staff / member layouts, staff self-service by email, HR and payroll in app data, QR check-in |
+| 28 | [Case study: Gym Hub](docs/28-case-study-gym-hub.md) | A full app grown one round at a time: how the owner worked, the rounds, the bugs worth knowing |
 
 Templates: [project instructions](templates/project-instructions.md), [feature checklist](templates/feature-checklist.md), [hand-over note](templates/handover-template.md), [connector check](templates/connector-check.md).
 

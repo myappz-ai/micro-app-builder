@@ -38,3 +38,12 @@
 | An outside-app action (Meta, Slack...) | the app's permissions (also listed in the Publish dialog) |
 | Messages, money, bulk changes run from the app | the platform's approvals inbox (they arrive as `pending_approval`) |
 | WhatsApp login template | Meta approves it (minutes); status via the **template status** check |
+
+## Links that AI tools must open
+
+Some links are read by AI assistants rather than people: the playbook itself, a project's instructions, a shared spec.
+
+- Test every such link **with an AI fetch tool**, not only in a browser. GitHub release downloads (`releases/latest/download/...`) redirect to another host that many AI tools are not allowed to open, so they fail for an agent even though they work for a person.
+- Give agents a plain text URL instead (for this repository: the `dist` branch copy of `PLAYBOOK.md`, rebuilt by CI on every push), and keep the release download for people.
+- After each release, open the agent link once with an AI tool and confirm it shows the new build date.
+
