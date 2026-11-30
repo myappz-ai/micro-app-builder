@@ -36,6 +36,7 @@ cacheSet(key, value) → all three layers (server copy debounced 1.5 s,
 - Ask Meta for fewer rows: filter by campaign name and by `spend > 0` on Meta's side.
 - One provider shared by all pages, so switching pages never triggers a new read.
 - Avoid rapid repeated reloads while testing; they cause "too many requests" for everyone using the app.
+- The platform's own limits apply to every app: follow the request budget and the request gate in `29-rate-limits-and-request-budget.md`.
 
 ## Rendering
 
