@@ -2,6 +2,8 @@
 
 Copy these into a chat in the project. Replace anything in `<angle brackets>`.
 
+The first message to start a complete app is now the five-role prompt in `core/02-first-prompt-template.md` (plan, then build, test and publish). Use the shorter prompts below for later chats in an existing project, or when you only need a connector check.
+
 ## Starter prompt (first chat in a new project)
 
 ```

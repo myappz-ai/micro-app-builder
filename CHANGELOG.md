@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.9.1 (2026-12-02)
+
+Goal: the first message in a new chat, and the look of the app, should be as clear as the CORE page.
+
+- New `core/02-first-prompt-template.md`, in Part 1 after the CORE page and the bus example: a copy-paste first prompt with the playbook link, the App Builder connector line, placeholders for workspace, sub-account and dashboard, the brief fields, and five roles (product researcher, CTO plan that stops and shows the plan, CTO build, QA test, CTO publish). Includes a no-stop variant and a filled dental clinic example. README section "Copy this first prompt".
+- Firm rule, in the template and in CORE: before any screen, check App Builder blocks (`list_blocks`, including the layout group, and `list_screens`) and playbook components (`templates/shell/` and the other templates). Reuse them first. Custom code only when nothing fits, and say why in `hand_over`. The PLAN role maps each screen to the blocks and components it will use.
+- The template also asks for a design direction first (2 or 3 style options, or a screenshot), one design system everywhere, no generic purple look, clear primary actions, daily-user speed, accessibility, role-based data, notifications, reports, settings the owner can edit, performance (docs 29 and 30), launch, and QA additions (first five minutes, clean test data, sign-up / sign-in / password reset on the live link).
+- New doc 31, industry look and feel, linked from CORE, the first-prompt PLAN step and the README: compact starting points for 30 kinds of business (palette, Google Fonts pairing, layout, imagery, signature patterns, what to avoid, names to look at). Palettes are suggested starting points, not official brand colours. The client's brand always wins.
+
+
 ## 1.9.0 (2026-12-01)
 
 Goal: the moment an AI reads the playbook, it builds a complete app (app shell, dashboard, roles, every screen, responsive, a real look) instead of a bare backend.

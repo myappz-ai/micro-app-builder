@@ -9,6 +9,7 @@ The bar: an app people would pay for, not a template. This doc has three parts. 
 - **One place for colour:** `src/index.css`, light in `:root`, dark in `.dark`. Start from a preset in `src/themes/` (neutral, signature, universe, corporate, editorial, bold, soft, night) and adjust tokens. Never put colours anywhere else; use tokens like `bg-background`, `text-muted-foreground`, `border`, `bg-primary`.
 - **Pick a direction for this business** and commit: type pairing, palette (one dominant family, one accent doing real work), spacing rhythm, one signature element.
 - Avoid the AI-default looks: cream + serif + terracotta, near-black + acid accent, reflex indigo/violet.
+- For the kind of business, start from [doc 31](31-industry-look-and-feel.md). Palettes there are starting points, not official brand colours. The client's brand always wins. Never a generic purple "AI template" look.
 - Example (Ads Hub, see the appendix): the "signature" preset. Plum primary `#7A2E5C`, gold accent `#F2A93B`, dark ink `#1A1620` for bands, Space Grotesk headings and numbers, Inter body, 16 px radius, 24 px cards.
 
 ## Components
