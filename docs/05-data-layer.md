@@ -4,17 +4,17 @@ An app has five data sources. Pick the right one for each feature.
 
 | Source | Read/write | Use for | Call |
 |---|---|---|---|
-| **Sub-account data** | Read only, live | The business's real payments, form entries, contacts, deals, staff, Zoom attendance | `useSubAccountQuery(spec)` |
+| **Sub-account data** | Read only, live | The business's real payments, form entries, contacts, deals, staff, Zoom attendance | `useAccountQuery(spec)` |
 | **App data** | Read and write | What people type into the app: calling lists, notes, uploads, saved settings, caches | `app.db.collection(name)` |
 | **Forms** | Write | Leads that must land in the sub-account's forms and CRM | `app.forms.submit(formId, answers)` |
 | **Platform actions** | Read and write | Bookings, contacts, templates, sites, payment links, integration status | `app.platform.run(action, args)` |
-| **Outside apps (Connector Hub)** | Read and write | Meta Ads, Slack, Gmail, Google Drive... | a **Connector Hub read** / a **Connector Hub change** |
+| **Outside apps (Connector Hub)** | Read and write | Meta Ads, Slack, Gmail, Google Drive... | `apps_run_action` (read) / `apps_change_data` (change) |
 
-## Sub-account data (`useSubAccountQuery`)
+## Sub-account data (`useAccountQuery`)
 
 ### Look first
 
-Never guess an object or field name. While building: **list sub-account data** → **describe a data object** → **query sub-account data**. Use the exact names and values you saw. A wrong name answers "did you mean...": use the suggestion.
+Never guess an object or field name. While building: `list_data` → `describe_data` → `query_data`. Use the exact names and values you saw. A wrong name answers "did you mean...": use the suggestion.
 
 ### The spec
 
@@ -41,19 +41,19 @@ A published app runs only queries the owner approved. The **shape** of every spe
 
 ### Calm screens
 
-- One `useSubAccountQuery` per block, so one slow read never blocks the others.
+- One `useAccountQuery` per block, so one slow read never blocks the others.
 - Skeleton only while `isLoading`; small "Updating..." while `isRefreshing`.
 - On error show `error.message` with Retry, keep the last numbers. `NOT_APPROVED` and `UNPUBLISHED`: show the message, no Retry.
-- Live updates without polling: `useSubAccountQuery(spec, { live: ["payment.paid"] })`. Signals available: `booking.created`, `booking.cancelled`, `form.submitted`, `payment.paid`, `contact.created`.
+- Live updates without polling: `useAccountQuery(spec, { live: ["payment.paid"] })`. Signals available: `booking.created`, `booking.cancelled`, `form.submitted`, `payment.paid`, `contact.created`.
 - Sub-account data answers only for a signed-in member of the sub-account. A public visitor gets a clear message, never fake numbers.
 
 ## App data (`app.db`)
 
-1. **define the collection** (name and access) **before** code uses it. Access:
+1. `define_collection` (name and access) **before** code uses it. Access:
    - `owner`: each person sees only their own rows (personal caches, bookings).
    - `public`: everyone in the app reads (a shared calling list).
    - `private`: builder side only.
-2. Confirm with an **app data query** that saving works.
+2. Confirm with `query_app_data` that saving works.
 3. Keep documents small. For large lists, split into parts (Ads Hub stores Zoom attendees 250 per document as compact arrays).
 
 ### Ownership, upserts and shared edits
@@ -69,7 +69,7 @@ See `11-dedup-and-data-quality.md`.
 
 ## Platform actions
 
-- Find with **search platform actions** in plain words; use only names it returned, written out in full.
+- Find with `search_actions` in plain words; use only names it returned, written out in full.
 - A platform action always resolves to one of: `done`, `pending_approval` (show "Waiting for approval", never "sent"), `needs_choice` (let the person pick), `refused` (show the words).
 - Ask the person in the app first ("Book this slot?"), then run once per click. Never run twice to "confirm".
 - No timeouts of your own around platform calls; show loading and the platform's error.
@@ -79,14 +79,16 @@ See `11-dedup-and-data-quality.md`.
 
 ```ts
 // read (runs at once for staff)
-const r = await hub.read("<exact action name from the hub catalogue>", {
-  ad_account: AD_ACCOUNT, level: "campaign", date_preset: "today", fields: ["spend"],
+const r = await app.platform.run("apps_run_action", {
+  action: "<EXACT_ACTION_NAME>", // from the Connector Hub search while you build, written out in full
+  arguments: { ad_account: AD_ACCOUNT, level: "campaign", date_preset: "today", fields: ["spend"] },
 });
 // change (the owner approves each change action by name in the app's permissions)
-await hub.change("<exact action name>", { channel, text }, { summary: "Post today's ad summary to #growth" });
+const { run } = usePlatformAction("apps_change_data");
+await run({ action: "<EXACT_ACTION_NAME>", arguments: { channel, text }, summary: "Post today's ad summary to #growth" });
 ```
 
-- Find exact action names and input fields while building (**search Connector Hub actions**). Never call the search from app code.
+- Find exact action names and input fields while building (`run_action` with `apps_search_actions`). Never call the search from app code.
 - Write the action name out in full; never build it from a variable, and never call delete, remove or archive actions in outside apps.
 - Page big lists (20 rows or fewer per call), follow `next_cursor`, show a "Load more" button for long histories.
 - Read page 1 first and show it, fetch the rest in parallel, keep results in memory.
@@ -101,15 +103,4 @@ await hub.change("<exact action name>", { channel, text }, { summary: "Post toda
 - The person signs in on the provider's page. Then check the status again and run one tiny read.
 - Full flow: `21-integration-routes.md`. Device-only data: `20-one-prompt-to-app.md`.
 
-## Which source for which Ads Hub feature
-
-| Feature | Source |
-|---|---|
-| Ad spend, leads, purchases, creatives, campaigns, account log | Connector Hub, Meta Ads |
-| Money received, per day and product | Sub-account data, `revenue_received` metric |
-| Event registrations | Sub-account data, `form_submissions` |
-| Callers | Sub-account data, `staff_members` |
-| Zoom attendance sync | Sub-account data, `zoom_attendance` |
-| Calling list, call log, uploaded Zoom reports, screen cache | App data collections |
-| Connector status | Platform actions **integration status**, **list Connector Hub connections** |
-| Share to Slack | Connector Hub, a **Connector Hub change** |
+The Ads Hub source map (which data source fed each feature of a real dashboard) is in the appendix, doc 06.

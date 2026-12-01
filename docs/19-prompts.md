@@ -5,7 +5,8 @@ Copy these into a chat in the project. Replace anything in `<angle brackets>`.
 ## Starter prompt (first chat in a new project)
 
 ```
-Read PLAYBOOK.md in this project fully before doing anything. Follow it as the way we work.
+Read the playbook fully before doing anything, starting with its CORE page, and follow it as the way we work:
+https://raw.githubusercontent.com/myappz-ai/micro-app-builder/dist/PLAYBOOK.md
 
 Context:
 - Sub-account: <sub-account id or name>
@@ -24,8 +25,10 @@ Then ask me what to build or change.
 Build this app: <one paragraph, e.g. "a personal health tracker where everyone in my family tracks
 their steps, connected to the Health app on their iPhones">.
 
-Follow PLAYBOOK.md doc 20: discover every source through the platform and the Connector Hub,
-classify each one, show me the feature checklist and connection plan, connect what is needed
+Read the playbook first (https://raw.githubusercontent.com/myappz-ai/micro-app-builder/dist/PLAYBOOK.md),
+starting with its CORE page. Build a complete app: app shell, dashboard, every screen for every role.
+Follow doc 20: discover every source through the platform and the Connector Hub, classify each one,
+show me the feature checklist, the screen list with navigation and the connection plan, connect what is needed
 with sign-in links I open myself, use a device bridge for phone-only data, then build, verify
 and hand over. Ask at most one question.
 ```

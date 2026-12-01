@@ -52,7 +52,7 @@ Rules that kept the numbers right:
 - Each member gets a short code derived from their id (for example the last 6 characters, upper-cased, with a prefix). Show it as a QR image and as text in the member's profile.
 - The front desk scans with the browser's barcode reader (`BarcodeDetector`) and the camera. Where that is not available, typing the code works the same way.
 - Check-in records who, which center, date, time and which staff member recorded it, and refuses an expired or paused membership with a clear reason.
-- A QR image service must be a public one that the link check passes.
+- A QR image service must be a public one that `check_url` passes.
 
 ## See also
 

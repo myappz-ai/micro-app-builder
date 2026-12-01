@@ -1,5 +1,19 @@
 # Changelog
 
+## 1.9.0 (2026-12-01)
+
+Goal: the moment an AI reads the playbook, it builds a complete app (app shell, dashboard, roles, every screen, responsive, a real look) instead of a bare backend.
+
+- New `core/00-CORE.md`, read first: what a complete work app is (app shell with side menu, top bar, account menu, notifications and phone tab bar; dashboard home; list, detail and form screens; roles; settings; sign-in; public pages; states), the mandatory feature expansion before code (people, 15 to 25 features, a screen list with nav placement and roles, the definition of done), the build in order with the real App Builder MCP tool names (`get_instructions`, `note_request`, `list_screens`, `list_blocks`, `get_block`, `define_collection`, `write_files`, `look_at_app`, `check_url`, `hand_over`, `publish_app`...), look and feel, the rules never skipped (four states, 375 and 1440 px, request budget, real data, wiring traps, safety) and a "done means" checklist.
+- New `core/01-example-bus-booking.md`: "build me a bus booking app" expanded into people, 22 features, 18 screens with nav placement and roles, data and build order.
+- New app shell code in `templates/shell/`: `AppShell.tsx` (side menu that collapses to icons, top bar with search, notifications and account menu, phone menu sheet and bottom tab bar, nav filtered by role), `App.tsx` (providers, sign-in gate with forgot and reset password, roles, one route per planned screen), `Dashboard.tsx` (key numbers, today's work, needs attention; four states per block through the request gate) and `router.ts` (hash routes). Type-checked and rendered at 1440 px and 375 px before release.
+- `PLAYBOOK.md` and the PDF are now built in three parts: Part 1 read first (CORE, the example, the shell code), Part 2 reference, Part 3 appendix (docs 06, 07 and 18, the Ads Hub and Meta material). The build fails unless `core/` comes first.
+- Real tool names everywhere: paraphrases such as "note the request", "preview screenshot", "hand over", "link check", "live status", "version history" and "search platform actions" are replaced by `note_request`, `look_at_app`, `hand_over`, `check_url`, `get_live_status`, `list_versions` and `search_actions`; garbled sentences fixed. Doc 01 now lists the real App Builder tools and backend calls (`useAccountQuery`, `apps_run_action`, `apps_change_data`) instead of a neutral pseudo-API; doc 05 uses them too.
+- `[Your Platform]` replaced with MyAppz App Builder. The private platform add-on is now only for other platforms.
+- Doc 08 split into Shared rules, Part A for work apps (the app shell, states, numbers, lists) and Part B for marketing pages and member apps, with one rule for images: work apps need none; marketing pages use the business's own photos or visuals drawn in code, never stock placeholders.
+- Docs 04, 15, 19, 20, the feature checklist and the project instructions now require the screen list with nav placement and check that every screen is reachable and looked at. The Ads Hub source map moved from doc 05 to doc 06.
+- README, `AGENTS.md` and `llms.txt`: the one main link is the plain-text https://raw.githubusercontent.com/myappz-ai/micro-app-builder/dist/PLAYBOOK.md (the PDF stays attached to releases for people).
+
 ## 1.8.1 (2026-12-01)
 
 - `PLAYBOOK.md` (and the PDF) now hold the entire playbook: the introduction, the rules for AI agents from `AGENTS.md` right after it, every doc, every template and code file, the changelog and the contributing guide, with a contents list at the top. Each file is copied verbatim.

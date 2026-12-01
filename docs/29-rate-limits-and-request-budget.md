@@ -2,7 +2,7 @@
 
 Goal: nobody ever sees "Too many requests. Wait a minute and try again." Every app asks only for what the screen shows, asks once, and sends a few requests at a time. When the platform does ask it to slow down, the whole app slows down and the last good data stays on screen.
 
-**These rules are mandatory for every app built on [Your Platform], by any AI or human builder.** An app that breaks the budget slows the platform down for everyone else too. No app is published until it passes the review in `30-pre-publish-performance-review.md`.
+**These rules are mandatory for every app built on MyAppz App Builder, by any AI or human builder.** An app that breaks the budget slows the platform down for everyone else too. No app is published until it passes the review in `30-pre-publish-performance-review.md`.
 
 ## Why it happens
 
