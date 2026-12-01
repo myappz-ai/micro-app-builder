@@ -4,8 +4,8 @@
 
 Start with the single-file playbook. It contains every doc and template below.
 
-- [PLAYBOOK.md](https://raw.githubusercontent.com/myappz-ai/micro-app-builder/dist/PLAYBOOK.md): everything in one file, plain text, rebuilt on every change
-- [PLAYBOOK.md, release copy](https://github.com/myappz-ai/micro-app-builder/releases/latest/download/PLAYBOOK.md): the same file attached to the latest release, for people downloading by hand
+- [PLAYBOOK.md](https://raw.githubusercontent.com/myappz-ai/micro-app-builder/dist/PLAYBOOK.md): the entire playbook in one file (introduction, rules for AI agents from AGENTS.md, every doc, every template and code file, changelog), plain text, rebuilt on every change to main
+- [PLAYBOOK.md, release copy](https://github.com/myappz-ai/micro-app-builder/releases/latest/download/PLAYBOOK.md): the same file attached to the latest release, for people downloading by hand (updated when a release is published, so it can be older than the dist copy)
 - [AGENTS.md](https://raw.githubusercontent.com/myappz-ai/micro-app-builder/main/AGENTS.md): where an AI agent starts
 - [Project instructions](https://raw.githubusercontent.com/myappz-ai/micro-app-builder/main/templates/project-instructions.md): rules for every chat
 - [One prompt to a finished app](https://raw.githubusercontent.com/myappz-ai/micro-app-builder/main/docs/20-one-prompt-to-app.md)

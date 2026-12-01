@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.8.1 (2026-12-01)
+
+- `PLAYBOOK.md` (and the PDF) now hold the entire playbook: the introduction, the rules for AI agents from `AGENTS.md` right after it, every doc, every template and code file, the changelog and the contributing guide, with a contents list at the top. Each file is copied verbatim.
+- The build fails if any file under `docs/` or `templates/` is missing or not copied verbatim. One shared file list (`scripts/playbook_files.py`) drives both builds.
+- The secrets and em dash check now also covers `AGENTS.md`, `llms.txt` and the `.ts` templates.
+
 ## 1.8.0 (2026-12-01)
 
 - New doc 29, rate limits and the request budget, mandatory for every app: 6 requests or fewer on a screen's first paint (2 on public pages) and none on a warm revisit; one request gate for every call (3 in flight, no double reads, one global pause on "Too many requests" honouring `Retry-After`, reads retry at most twice with backoff and jitter, writes never); no bulk jobs on page open (a button, stop on the first refusal, last run kept in app data); safe storage with a memory fallback; tabs loaded on open, counts from the server, `queryMany`, paging, debounced search; `Promise.allSettled` for independent lists; keep the last good data; no timer under 60 seconds and none while hidden; build-time rules and a preview mode; recommendations for the platform team.

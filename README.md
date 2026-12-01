@@ -32,7 +32,7 @@ It downloads the whole playbook as one PDF, always from the latest release (buil
 | **Any co-work / browser agent** | Give it `PLAYBOOK.md` and say "Read this, then follow the starter prompt." Agents without app builder tools use the browser steps in each doc. |
 | **A developer** | Read the docs in order. `docs/18-case-study-ads-hub.md` shows every decision in a real app. |
 
-`PLAYBOOK.md` is every file in `docs/` joined into one, so a single upload carries everything. CI builds it and the PDF on every push to `main`, keeps an always-current copy on the `dist` branch (plain text link for AI tools: `https://raw.githubusercontent.com/myappz-ai/micro-app-builder/dist/PLAYBOOK.md`), and attaches both to each release (or run `python3 scripts/build_playbook.py` locally). They are not committed to `main`.
+`PLAYBOOK.md` is the entire playbook in one file: this introduction, the rules for AI agents (`AGENTS.md`), every doc in `docs/`, every template and code file in `templates/`, the changelog and the contributing guide, each copied verbatim. A single upload or a single link carries everything. CI builds it and the PDF on every push to `main`, keeps an always-current copy on the `dist` branch (plain text link for AI tools: `https://raw.githubusercontent.com/myappz-ai/micro-app-builder/dist/PLAYBOOK.md`), and attaches both to each release (or run `python3 scripts/build_playbook.py` locally). They are not committed to `main`.
 
 ---
 
@@ -105,7 +105,8 @@ micro-app-builder/
   docs/                     one topic per file, read in order
   templates/                project instructions, checklists, hand-over, request gate and safe storage code
   assets/                   example logo mark
-  scripts/build_playbook.py rebuilds PLAYBOOK.md from docs/
+  scripts/build_playbook.py rebuilds PLAYBOOK.md (everything, verbatim) and fails if a doc or template is missing
+  scripts/playbook_files.py the one ordered list of files in PLAYBOOK.md and the PDF
   scripts/build_pdf.py      rebuilds App-Builder-Playbook.pdf
   scripts/check_playbook.py fails on secrets, internal names and em dashes
   .github/workflows/        runs the check and both builds on every push; attaches the builds to each release

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build App-Builder-Playbook.pdf from README, docs/ and templates/ (one downloadable file)."""
+"""Build App-Builder-Playbook.pdf from the same file list as PLAYBOOK.md (scripts/playbook_files.py): one downloadable file."""
 from datetime import date
 from pathlib import Path
 import re
@@ -8,7 +8,9 @@ import markdown
 from weasyprint import HTML
 
 root = Path(__file__).resolve().parent.parent
-files = [root / "README.md"] + sorted((root / "docs").glob("*.md")) + sorted((root / "templates").glob("*.md"))
+from playbook_files import playbook_files
+
+files = [f for f, _ in playbook_files()]
 
 REPO = "https://github.com/myappz-ai/micro-app-builder"
 
@@ -26,6 +28,8 @@ def fix_links(html: str) -> str:
 sections = []
 for f in files:
     text = f.read_text(encoding="utf-8")
+    if f.suffix == ".ts":
+        text = f"## {f.relative_to(root).as_posix()}\n\nCopy this file into the app (see doc 29).\n\n```ts\n{text.strip()}\n```\n"
     body = markdown.markdown(text, extensions=["tables", "fenced_code", "sane_lists"])
     sections.append(f'<section class="doc">{fix_links(body)}</section>')
 

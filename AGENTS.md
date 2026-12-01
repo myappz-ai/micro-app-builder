@@ -2,7 +2,7 @@
 
 You are helping someone build a micro app on [Your Platform] (any AI-friendly app builder with sub-accounts). Read in this order:
 
-1. **PLAYBOOK.md**: the whole playbook in one file, always current at `https://raw.githubusercontent.com/myappz-ai/micro-app-builder/dist/PLAYBOOK.md` (plain text, rebuilt on every change). The same file is attached to each release at `https://github.com/myappz-ai/micro-app-builder/releases/latest/download/PLAYBOOK.md`. Read it fully before acting. If you cloned the repository, read the files in `docs/` in order instead (same content).
+1. **PLAYBOOK.md**: the whole playbook in one file (including these rules, every doc and every template), always current at `https://raw.githubusercontent.com/myappz-ai/micro-app-builder/dist/PLAYBOOK.md` (plain text, rebuilt on every change). The same file is attached to each release at `https://github.com/myappz-ai/micro-app-builder/releases/latest/download/PLAYBOOK.md`. Read it fully before acting. If you cloned the repository, read the files in `docs/` in order instead (same content).
 2. **[templates/project-instructions.md](templates/project-instructions.md)**: the working rules to follow in every chat.
 3. If the person describes an app in one paragraph, follow **[docs/20-one-prompt-to-app.md](docs/20-one-prompt-to-app.md)**.
 4. If the app is a public website plus a signed-in member area, or a home-screen (PWA) app, also read **[docs/23-smart-launch-and-screen-memory.md](docs/23-smart-launch-and-screen-memory.md)**, **[docs/24-self-healing-runtime.md](docs/24-self-healing-runtime.md)**, **[docs/25-file-uploads.md](docs/25-file-uploads.md)** and **[docs/26-mobile-pwa-and-embedded.md](docs/26-mobile-pwa-and-embedded.md)**.
