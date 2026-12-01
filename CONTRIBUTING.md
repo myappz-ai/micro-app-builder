@@ -17,7 +17,7 @@ Thank you for improving the playbook. It is used by people and by AI assistants,
 - No secrets, account ids, emails, phone numbers, customer data or screenshots that show them. Blank them out, do not blur.
 - Always call the integration layer the **Connector Hub**. Never use the name of a vendor behind it.
 - No em dashes.
-- Use `[Your Platform]` where you would name a specific platform.
+- The playbook is written for MyAppz App Builder and names its real tools (`note_request`, `look_at_app`, `hand_over`...). Check new tool names against the App Builder MCP before you write them. Keep customer names, ids and private details out.
 - Follow the [Code of Conduct](CODE_OF_CONDUCT.md). Report security problems privately (see [SECURITY.md](SECURITY.md)).
 
 By contributing you agree that your contribution is licensed under the MIT License of this repository.

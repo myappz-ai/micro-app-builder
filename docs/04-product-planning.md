@@ -5,8 +5,8 @@ The person asking is usually a business owner, not a developer. They describe an
 ## Step 1. Explore what already exists
 
 - From the request, list the jobs the app must do.
-- For each job, search the platform's actions in plain words (**search platform actions**). Note what the platform already does.
-- If the app shows the business's own numbers, look at the real data now: **list sub-account data** (module), **describe a data object** (object fields, real values), **query sub-account data** (one real answer).
+- For each job, search the platform's actions in plain words (`search_actions`). Note what the platform already does.
+- If the app shows the business's own numbers, look at the real data now: `list_data` (module), `describe_data` (object fields, real values), `query_data` (one real answer).
 
 ## Step 2. Plan the product
 
@@ -18,7 +18,8 @@ The person asking is usually a business owner, not a developer. They describe an
    1. the platform (default, so data lands in real modules),
    2. `app.db` only for data no module covers,
    3. a platform gap, said plainly, with the closest honest option.
-6. Write it as a **feature checklist** (`templates/feature-checklist.md`). It is the definition of done.
+6. **Screens and navigation:** list every screen, its nav section (side menu, tab bar, account menu, or under its list screen) and the roles that see it. Every work app has the app shell and a dashboard home (`core/00-CORE.md` section 1). A typical one-line brief gives 15 to 25 features and 10 or more screens; `core/01-example-bus-booking.md` shows one.
+7. Write it as a **feature checklist** (`templates/feature-checklist.md`) and put the short version in `note_request`. Features plus screens are the definition of done.
 
 Do not stall on a thin brief. Decide like an expert, state what you assumed, and continue. Ask only when a wrong guess would break the app or the business.
 
@@ -28,7 +29,7 @@ Define every collection, connect forms, wire every platform action. Prove each w
 
 ## Step 4. Screens
 
-Build every screen on data that already works: real copy, one design system, every state, mobile first, accessible. See `08-ui-ux-design.md` and `09-responsive-and-accessibility.md`.
+Start with the app shell (`templates/shell/`), then build every screen on data that already works: real copy, one design system, every state, mobile first, accessible. See `08-ui-ux-design.md` and `09-responsive-and-accessibility.md`.
 
 ## Step 5. Verify and hand over
 

@@ -52,3 +52,16 @@ Meta is the hardest data source in a marketing app: big answers, rate limits, ov
 - Not connected: the kit's not-connected text, no numbers (a dash), no fake zeros.
 - Read failed with saved numbers on screen: keep them and say "Couldn't refresh from Meta (reason). Showing the numbers from 3:39 pm."
 - Rate limited: say "Meta limits how often the app can ask. Wait a minute and press Sync now."
+
+## Which source fed each Ads Hub feature
+
+| Feature | Source |
+|---|---|
+| Ad spend, leads, purchases, creatives, campaigns, account log | Connector Hub, Meta Ads |
+| Money received, per day and product | Sub-account data, `revenue_received` metric |
+| Event registrations | Sub-account data, `form_submissions` |
+| Callers | Sub-account data, `staff_members` |
+| Zoom attendance sync | Sub-account data, `zoom_attendance` |
+| Calling list, call log, uploaded Zoom reports, screen cache | App data collections |
+| Connector status | Platform actions **integration status**, `run_action` with `apps_list_connections` |
+| Share to Slack | Connector Hub, a **Connector Hub change** |

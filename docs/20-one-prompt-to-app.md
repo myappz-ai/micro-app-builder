@@ -12,9 +12,9 @@ The goal: a person writes one paragraph ("I want a family step tracker connected
 1. Read the brief        people, data, actions, devices, privacy
 2. Discover              platform actions, Connector Hub actions, connection status
 3. Classify each source  connected / connectable / device-only / none
-4. Plan                  feature checklist + connection plan, shown before building
+4. Plan                  feature checklist + screen list with nav (CORE section 2) + connection plan, shown before building
 5. Connect               sign-in link per app, person signs in, status confirmed, one real read
-6. Build                 backend first, then screens (docs 03 to 15)
+6. Build                 backend first, then the app shell and every screen (CORE, docs 03 to 15)
 7. Verify                every journey, every device, numbers against the source
 8. Hand over             what works, setup each user does once, approvals, gaps
 ```
@@ -36,11 +36,11 @@ Write down, from the brief alone:
 
 Run all of these before deciding anything:
 
-1. **Platform:** **search platform actions** with plain words for each job ("send a reminder", "create a group", "payment link").
-2. **Connector Hub, by need:** **search Connector Hub actions** with plain words for each outside data source ("read daily step count", "list workouts", "sleep score"). The answer lists actions of connected **and not-connected** apps, so it shows what is possible, not only what is on now.
-3. **Connector Hub, by name:** **search Connector Hub actions** with `app` set to likely providers (for health: fitbit, oura, garmin, withings, whoop, strava, google_fit). "No matching actions" means that provider is not in the hub.
+1. **Platform:** `search_actions` with plain words for each job ("send a reminder", "create a group", "payment link").
+2. **Connector Hub, by need:** `run_action` with `apps_search_actions` with plain words for each outside data source ("read daily step count", "list workouts", "sleep score"). The answer lists actions of connected **and not-connected** apps, so it shows what is possible, not only what is on now.
+3. **Connector Hub, by name:** `run_action` with `apps_search_actions` with `app` set to likely providers (for health: fitbit, oura, garmin, withings, whoop, strava, google_fit). "No matching actions" means that provider is not in the hub.
 4. **Status:** **connection status** lists every connection of the account (platform integrations and Connector Hub) as connected, needs attention or not connected, each with a `connect_url`.
-5. **Sub-account data:** **list sub-account data** if the brief touches business data already in the platform.
+5. **Sub-account data:** `list_data` if the brief touches business data already in the platform.
 
 Never decide a source "can't be done" before these searches.
 

@@ -10,7 +10,7 @@ Build for phone and desktop from the first line, not at the end.
 | 768 px | Tablet | Two columns where it helps, sidebar as a sheet or icons |
 | 1280 to 1440 px | Laptop, desktop | Full layout, max content width (Ads Hub: 1400 px) |
 
-Verify at the end of the work with a phone-size and a desktop preview screenshot, and in a browser's device view.
+Verify at the end of the work with `look_at_app` on `device: "mobile"` (390 px) and `device: "desktop"`, and in a browser's device view when you have one.
 
 ## Layout rules
 

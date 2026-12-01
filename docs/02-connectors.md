@@ -16,7 +16,7 @@ How an app integration should be done (Connector Hub, direct API or MCP) is in `
 
 | Connector | Needed for | Priority |
 |---|---|---|
-| **App builder connector** | List apps, read and edit files, build check, preview screenshot, versions, variables, publish | Essential |
+| **App builder connector** | List apps, read and edit files, build check, `look_at_app` pictures, versions, variables, publish (tools: `core/00-CORE.md` section 3) | Essential |
 | **Sub-account connector** (one per sub-account) | Integration status, Connector Hub connections and reads, sub-account data (payments, forms, contacts) | Essential |
 | **Connector Hub manager** | Managing hub connections (list, add, set default) | Useful |
 | Provider MCPs (ads platforms, developer tools) | Direct reads and diagnostics while building | Optional |

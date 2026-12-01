@@ -17,6 +17,15 @@ The definition of done. Every line ends as: **Platform** (done with a platform m
 | 1 | | | | | |
 | 2 | | | | | |
 
+## Screens and navigation
+
+Every work app: app shell (side menu, top bar with account menu, phone tab bar or menu sheet) and a dashboard home. See `core/00-CORE.md`.
+
+| Screen | Route | Nav place (side menu section, tab bar, account menu, under a list) | Roles | Built | Looked at (desktop, mobile) |
+|---|---|---|---|---|---|
+| Dashboard | `#/` | side menu, tab bar | | | |
+| | | | | | |
+
 ## Around every main action
 
 | Action | Who is told, how | Reminder | Undo / cancel | Money | Approval | Owner sees later |
@@ -31,6 +40,7 @@ The definition of done. Every line ends as: **Platform** (done with a platform m
 
 ## Before hand-over
 
+- [ ] Every screen above built, reachable from the nav, and looked at with `look_at_app` for each role
 - [ ] Build check passes
 - [ ] Every journey walked; every action has waiting, success, error
 - [ ] Every link checked

@@ -22,9 +22,9 @@ Every problem met while building and running Ads Hub, with its cause and fix.
 
 | What you see | Cause | Fix |
 |---|---|---|
-| Tools that change the app are refused | No **note the request** this round | Call **note the request** with the user's words first |
+| Tools that change the app are refused | No `note_request` call this round | Call `note_request` with the user's words first |
 | Save refused | Someone else changed the app | Read the file again, redo the edit, save with the new version |
-| **hand over** refused | No the **preview screenshot** tool of the latest version yet, or design issues open | Look, fix the issues, look again |
+| `hand_over` refused | No `look_at_app` picture of the latest version yet, or design issues are still open | Look, fix the issues, look again |
 | Publish says queries need approval | A new account-data query shape | Owner approves in the app builder, Publish, then publish again |
 | Account-data card shows `NOT_APPROVED` | The live app runs a query that was not approved | Approve it in Publish; no Retry button for this code |
 | Numbers differ from the platform's dashboard by a few hours | Browser filtering in UTC | Use the account's timezone and period presets |

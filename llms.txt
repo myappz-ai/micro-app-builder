@@ -1,11 +1,14 @@
 # Micro App Builder
 
-> A playbook for building production micro apps with any AI assistant on [Your Platform] (any AI-friendly app builder), inside the person's sub-account, from one prompt.
+> A playbook for building complete, production micro apps with any AI assistant on MyAppz App Builder, inside the person's sub-account, from one prompt.
 
-Start with the single-file playbook. It contains every doc and template below.
+The one link: https://raw.githubusercontent.com/myappz-ai/micro-app-builder/dist/PLAYBOOK.md . Read it fully before building. It starts with the CORE page (the complete app: app shell, dashboard, roles, every screen; the plan before code; the build with real App Builder tool names; done), then a worked example and the app shell code, then the reference docs, then the Ads Hub and Meta appendix.
 
-- [PLAYBOOK.md](https://raw.githubusercontent.com/myappz-ai/micro-app-builder/dist/PLAYBOOK.md): the entire playbook in one file (introduction, rules for AI agents from AGENTS.md, every doc, every template and code file, changelog), plain text, rebuilt on every change to main
-- [PLAYBOOK.md, release copy](https://github.com/myappz-ai/micro-app-builder/releases/latest/download/PLAYBOOK.md): the same file attached to the latest release, for people downloading by hand (updated when a release is published, so it can be older than the dist copy)
+- [PLAYBOOK.md](https://raw.githubusercontent.com/myappz-ai/micro-app-builder/dist/PLAYBOOK.md): the entire playbook in one file (CORE first, then every doc, template and code file, then the appendix), plain text, rebuilt on every change to main. This is the main link.
+- [CORE: read this first](https://raw.githubusercontent.com/myappz-ai/micro-app-builder/main/core/00-CORE.md)
+- [Worked example: bus booking app](https://raw.githubusercontent.com/myappz-ai/micro-app-builder/main/core/01-example-bus-booking.md)
+- App shell code: [AppShell.tsx](https://raw.githubusercontent.com/myappz-ai/micro-app-builder/main/templates/shell/AppShell.tsx), [App.tsx](https://raw.githubusercontent.com/myappz-ai/micro-app-builder/main/templates/shell/App.tsx), [Dashboard.tsx](https://raw.githubusercontent.com/myappz-ai/micro-app-builder/main/templates/shell/Dashboard.tsx), [router.ts](https://raw.githubusercontent.com/myappz-ai/micro-app-builder/main/templates/shell/router.ts)
+- [PLAYBOOK.md, release copy](https://github.com/myappz-ai/micro-app-builder/releases/latest/download/PLAYBOOK.md): the same file attached to the latest release, for people downloading by hand (updated only when a release is published, so it can be older than the dist copy; AI tools should use the main link)
 - [AGENTS.md](https://raw.githubusercontent.com/myappz-ai/micro-app-builder/main/AGENTS.md): where an AI agent starts
 - [Project instructions](https://raw.githubusercontent.com/myappz-ai/micro-app-builder/main/templates/project-instructions.md): rules for every chat
 - [One prompt to a finished app](https://raw.githubusercontent.com/myappz-ai/micro-app-builder/main/docs/20-one-prompt-to-app.md)
@@ -31,8 +34,8 @@ If you cannot open the single file, read these in order. Together they are the s
 - [docs/03-build-workflow.md](https://raw.githubusercontent.com/myappz-ai/micro-app-builder/main/docs/03-build-workflow.md)
 - [docs/04-product-planning.md](https://raw.githubusercontent.com/myappz-ai/micro-app-builder/main/docs/04-product-planning.md)
 - [docs/05-data-layer.md](https://raw.githubusercontent.com/myappz-ai/micro-app-builder/main/docs/05-data-layer.md)
-- [docs/06-meta-ads-integration.md](https://raw.githubusercontent.com/myappz-ai/micro-app-builder/main/docs/06-meta-ads-integration.md)
-- [docs/07-meta-token-runbook.md](https://raw.githubusercontent.com/myappz-ai/micro-app-builder/main/docs/07-meta-token-runbook.md)
+- [docs/06-meta-ads-integration.md](https://raw.githubusercontent.com/myappz-ai/micro-app-builder/main/docs/06-meta-ads-integration.md) (appendix: Ads Hub and Meta)
+- [docs/07-meta-token-runbook.md](https://raw.githubusercontent.com/myappz-ai/micro-app-builder/main/docs/07-meta-token-runbook.md) (appendix: Ads Hub and Meta)
 - [docs/08-ui-ux-design.md](https://raw.githubusercontent.com/myappz-ai/micro-app-builder/main/docs/08-ui-ux-design.md)
 - [docs/09-responsive-and-accessibility.md](https://raw.githubusercontent.com/myappz-ai/micro-app-builder/main/docs/09-responsive-and-accessibility.md)
 - [docs/10-auth-and-access.md](https://raw.githubusercontent.com/myappz-ai/micro-app-builder/main/docs/10-auth-and-access.md)
@@ -43,7 +46,7 @@ If you cannot open the single file, read these in order. Together they are the s
 - [docs/15-verify-and-publish.md](https://raw.githubusercontent.com/myappz-ai/micro-app-builder/main/docs/15-verify-and-publish.md)
 - [docs/16-security-and-rules.md](https://raw.githubusercontent.com/myappz-ai/micro-app-builder/main/docs/16-security-and-rules.md)
 - [docs/17-troubleshooting.md](https://raw.githubusercontent.com/myappz-ai/micro-app-builder/main/docs/17-troubleshooting.md)
-- [docs/18-case-study-ads-hub.md](https://raw.githubusercontent.com/myappz-ai/micro-app-builder/main/docs/18-case-study-ads-hub.md)
+- [docs/18-case-study-ads-hub.md](https://raw.githubusercontent.com/myappz-ai/micro-app-builder/main/docs/18-case-study-ads-hub.md) (appendix: Ads Hub and Meta)
 - [docs/19-prompts.md](https://raw.githubusercontent.com/myappz-ai/micro-app-builder/main/docs/19-prompts.md)
 - [docs/20-one-prompt-to-app.md](https://raw.githubusercontent.com/myappz-ai/micro-app-builder/main/docs/20-one-prompt-to-app.md)
 - [docs/21-integration-routes.md](https://raw.githubusercontent.com/myappz-ai/micro-app-builder/main/docs/21-integration-routes.md)

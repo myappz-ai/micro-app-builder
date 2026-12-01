@@ -8,9 +8,9 @@ import markdown
 from weasyprint import HTML
 
 root = Path(__file__).resolve().parent.parent
-from playbook_files import playbook_files
+from playbook_files import code_section, playbook_files
 
-files = [f for f, _ in playbook_files()]
+files = [f for f, _, _ in playbook_files()]
 
 REPO = "https://github.com/myappz-ai/micro-app-builder"
 
@@ -27,9 +27,7 @@ def fix_links(html: str) -> str:
 
 sections = []
 for f in files:
-    text = f.read_text(encoding="utf-8")
-    if f.suffix == ".ts":
-        text = f"## {f.relative_to(root).as_posix()}\n\nCopy this file into the app (see doc 29).\n\n```ts\n{text.strip()}\n```\n"
+    text = code_section(f) or f.read_text(encoding="utf-8")
     body = markdown.markdown(text, extensions=["tables", "fenced_code", "sane_lists"])
     sections.append(f'<section class="doc">{fix_links(body)}</section>')
 

@@ -1,6 +1,6 @@
 # 00. Start here: from a new AI account to your first app
 
-This page assumes nothing. You have a fresh Claude (or ChatGPT) account and access to a sub-account on your platform. By the end you have a project that knows this whole playbook and can build, fix and publish micro apps.
+This page assumes nothing. You have a fresh Claude (or ChatGPT) account and access to a sub-account on MyAppz App Builder. By the end you have a project that knows this whole playbook and can build, fix and publish micro apps.
 
 ## What you need before you start
 
@@ -16,9 +16,9 @@ This page assumes nothing. You have a fresh Claude (or ChatGPT) account and acce
 
 1. In Claude, open **Projects** and click **New project**.
 2. Name it after the app or the work, for example `Micro apps` or `Ads Hub`.
-3. Download **`PLAYBOOK.md`** from the latest release (https://github.com/myappz-ai/micro-app-builder/releases/latest/download/PLAYBOOK.md) and upload it to the project's knowledge. This one file is the whole playbook.
+3. Give the project the playbook: its one link is https://raw.githubusercontent.com/myappz-ai/micro-app-builder/dist/PLAYBOOK.md (plain text, always current). Paste the link in the first prompt, or save that page as `PLAYBOOK.md` and upload it to the project's knowledge. This one file is the whole playbook, and it starts with the CORE page.
 4. Open the project's **custom instructions** and paste everything in `templates/project-instructions.md`. Fill the lines marked `EDIT ME` (your name, your sub-account, your link domains).
-5. Optional but recommended: upload your **platform add-on** file (see `01-platform-and-stack.md`, last section) so the AI knows your platform's own tool names and settings.
+5. Only if you build on a platform other than MyAppz App Builder: upload your **platform add-on** file (see `01-platform-and-stack.md`, last section) so the AI knows that platform's tool names.
 
 ## Step 2. Add the connectors
 
@@ -59,8 +59,8 @@ Every request is one **round**:
 
 ## If you are not using Claude
 
-The same files work in ChatGPT Projects and co-work agents. Where a doc names a tool (for example the **preview screenshot** tool), an agent without that tool does the same step in the browser: open the preview link, look at the page, and report. Every doc says what the outcome must be, not only which tool to call.
+The same files work in ChatGPT Projects and co-work agents. Where a doc names a tool (for example `look_at_app`, the preview picture), an agent without that tool does the same step in the browser: open the preview link, look at the page, and report. Every doc says what the outcome must be, not only which tool to call.
 
 ## How to read the rest
 
-Read 01 to 05 once; they explain the platform and the method. Then use the others as reference while building. `18-case-study-ads-hub.md` is the real example that ties it all together. For a public website plus a signed-in member area, or a home-screen app, also read 23 to 26. For WhatsApp campaigns and automations read 22; for payments, staff roles and HR read 27. `28-case-study-gym-hub.md` shows an app grown one request at a time.
+Read `core/00-CORE.md` first: it is the method on one page (the complete app, the plan, the build with real tool names, done). `core/01-example-bus-booking.md` shows a one-line brief expanded into a full plan. Then read 01 to 05 once, and use the others as reference while building. The Ads Hub and Meta material (docs 06, 07 and the case study 18) is an appendix: read it when the app uses Meta Ads. For a public website plus a signed-in member area, or a home-screen app, also read 23 to 26. For WhatsApp campaigns and automations read 22; for payments, staff roles and HR read 27. `28-case-study-gym-hub.md` shows an app grown one request at a time.

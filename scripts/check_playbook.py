@@ -8,7 +8,8 @@ from pathlib import Path
 
 root = Path(__file__).resolve().parent.parent
 files = [root / "README.md", root / "AGENTS.md", root / "CONTRIBUTING.md", root / "CHANGELOG.md", root / "llms.txt"] \
-    + sorted((root / "docs").glob("*.md")) + sorted((root / "templates").glob("*.md")) + sorted((root / "templates").glob("*.ts"))
+    + sorted((root / "core").glob("*.md")) + sorted((root / "docs").glob("*.md")) + sorted((root / "templates").glob("*.md")) \
+    + sorted((root / "templates").rglob("*.ts")) + sorted((root / "templates").rglob("*.tsx"))
 
 RULES = {
     "em dash": chr(0x2014),
