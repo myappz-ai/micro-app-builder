@@ -1,7 +1,7 @@
 """The one ordered list of files that make up the playbook. build_playbook.py (PLAYBOOK.md) and build_pdf.py (the PDF) both use it.
 
 Order matters: an AI reads from the top and gives most weight to what comes first.
-  Part 1, read first: the CORE page, the worked example and the app shell code (what a complete app is and how to build it).
+  Part 1, read first: the CORE page, the worked example, the first-prompt template and the app shell code (what a complete app is and how to build it).
   Part 2, reference: the introduction, the rules for AI agents, every doc, every template, the changelog and contributing guide.
   Part 3, appendix: material from one specific app (Ads Hub, Meta Ads) that most apps do not need.
 

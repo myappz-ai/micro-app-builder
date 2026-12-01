@@ -32,8 +32,9 @@ Before the first `write_files`, turn the brief into a plan and put it in `note_r
 3. **Features: 15 to 25 for a typical brief.** What was asked, plus what the product needs to work end to end: around every main action ask who is told, is there a reminder, can it be changed or cancelled, does money move, does someone approve, what does the owner see later (lists, totals, reports, export).
 4. **Screen list with nav placement:** every screen, which nav section it sits in, and which roles see it. Detail and form screens are listed under their list screen.
 5. **Data:** each feature's source (platform action from `search_actions`, account data from `list_data` and `describe_data`, or app data in `app.db`).
+6. **Blocks and components for each screen:** after `list_screens` and `list_blocks` (include `{ group: "layout" }`), map every screen to a kit block or screen and to playbook components in `templates/shell/` and the other templates. Reuse those first. If something still needs custom code, say why in the plan and later in `hand_over`.
 
-This screen list **is the definition of done**. Do not stall on a thin brief: decide like an expert, state what you assumed, and continue. Ask only when a wrong guess would break the app or the business. A worked example: `core/01-example-bus-booking.md`.
+This screen list **is the definition of done**. Do not stall on a thin brief: decide like an expert, state what you assumed, and continue. Ask only when a wrong guess would break the app or the business. A worked example: `core/01-example-bus-booking.md`. A first prompt you can paste into a new chat: `core/02-first-prompt-template.md`.
 
 ## 3. The build, in order, with the real tools
 
@@ -44,16 +45,21 @@ This screen list **is the definition of done**. Do not stall on a thin brief: de
 | 3. Read the rules and the kit | `get_instructions`, then `list_screens`, `list_blocks` (`{ group: "layout" }` first), `get_block` for each block you use (import line, data shape, sample) |
 | 4. Read before you write | `list_files`, `read_files` for every file you will change. The starter `src/App.tsx` is one centred card: replace it with the shell |
 | 5. Backend before screens | `search_actions`, `list_data`, `describe_data`, `query_data`; `define_collection` before code uses a collection; one real read per data source, `query_app_data` to confirm saving |
-| 6. Shell first, then every screen | `write_files` (a whole screen per save), `edit_file` for small changes, with `expected_version`. Every save runs a compile check: a failure is your next job |
+| 6. Shell first, then every screen | Reuse kit blocks and playbook templates first (firm rule below). Then `write_files` (a whole screen per save), `edit_file` for small changes, with `expected_version`. Every save runs a compile check: a failure is your next job |
 | 7. Look | `look_at_app` for each role's main journey (`steps` to click through, `test_user: { "role": "admin" }` behind sign-in), `device: "desktop"` and `device: "mobile"`. Fix what is broken or weak, look again |
 | 8. Links | `check_url` for every link the app sends people to |
-| 9. Hand over | `hand_over` (always the last call): every screen and feature as done, done with a platform module, or a named platform gap; placeholders; what the owner must still do |
+| 9. Hand over | `hand_over` (always the last call): every screen and feature as done, done with a platform module, or a named platform gap; placeholders; every place custom code was used and why; what the owner must still do |
 | 10. Publish | Only when asked: `get_live_status`, then `publish_app` without `confirm` (preview), then with `confirm: true` after a yes |
+
+**Firm rule:** before building any screen, check the kit (`list_blocks`, including `{ group: "layout" }`, and `list_screens`) and the playbook components (`templates/shell/` and the other templates). Reuse them first. Write custom code only when nothing fits, and say why in `hand_over`.
 
 Build all of it in one go. A shell with empty pages is not a first version.
 
 ## 4. Look and feel
 
+- The client's brand always wins (logo, colours, fonts, or a screenshot). Never a generic purple "AI template" look.
+- In the plan, offer 2 or 3 style options and wait for a choice (unless they already gave a screenshot or brand). Then lock one design system (colours, fonts, spacing, buttons) and use it on every screen.
+- For the kind of business, start from doc 31 (industry look and feel). Palettes there are starting points, not official brand colours. Do not copy another brand's assets.
 - Pick a theme preset from `src/themes/` (neutral, signature, universe, corporate, editorial, bold, soft, night), copy it into `src/index.css`, then adjust tokens. Colours live only there. Avoid the AI-default looks (cream with serif and terracotta, near-black with one acid accent, reflex indigo or violet).
 - **Work-app screens** (dashboards, lists, forms): the work comes first. Clear nav, dense but calm cards, real copy, small useful motion. See doc 08, part A.
 - **Marketing pages** (a public home or landing page): the full design bar of doc 08, part B.
@@ -61,6 +67,8 @@ Build all of it in one go. A shell with empty pages is not a first version.
 - A screenshot from the owner ("make it look like this") means: rebuild the theme tokens (colours, radius, shadows, type) once in `src/index.css`, and follow its layout patterns in the shell.
 
 ## 5. The rules that are never skipped
+
+- **Reuse first:** before any screen, check `list_blocks` (including the layout group), `list_screens`, `templates/shell/` and the other playbook templates. Custom code only when nothing fits, and say why in `hand_over`.
 
 1. **Four states for every block that loads data:** loading skeleton (about 8 s at most, then the error), error with the platform's words and Try again, empty with one sentence and the next step, content. Never an endless spinner, never 0 when the truth is "failed".
 2. **Responsive from the start:** build for 375 px and 1440 px (and 768 px). Side menu becomes a sheet plus a bottom tab bar on phones; nothing scrolls sideways; tap targets at least 40 px.
@@ -77,10 +85,10 @@ Build all of it in one go. A shell with empty pages is not a first version.
 - [ ] Every role's main journey was walked with `look_at_app` on desktop and mobile, and the issues it showed are fixed.
 - [ ] Every data block has its four states; the compile check passes; every link passed `check_url`.
 - [ ] The request budget holds (doc 29) and the review in doc 30 passed before any publish.
-- [ ] `hand_over` lists every planned feature as done or a named platform gap, every placeholder, and what the owner must do.
+- [ ] `hand_over` lists every planned feature as done or a named platform gap, every placeholder, every place custom code was used and why, and what the owner must do.
 
 If any box is unchecked, the app is not done: build it now, or say plainly in `hand_over` what is missing and why.
 
 ## Where to go next
 
-Planning: doc 04 and doc 20. Data: doc 05. Design: docs 08 and 09. Sign-in and roles: doc 10. Publish: doc 15. Problems: doc 17. Speed and limits: docs 13, 29, 30. Member portals and phone apps: docs 23 to 26. Payments, staff and HR: doc 27. The appendix at the end holds the Ads Hub and Meta material (docs 06, 07, 18).
+First prompt to paste: `core/02-first-prompt-template.md`. Planning: doc 04 and doc 20. Data: doc 05. Design: docs 08, 09 and 31 (industry look and feel). Sign-in and roles: doc 10. Publish: doc 15. Problems: doc 17. Speed and limits: docs 13, 29, 30. Member portals and phone apps: docs 23 to 26. Payments, staff and HR: doc 27. The appendix at the end holds the Ads Hub and Meta material (docs 06, 07, 18).

@@ -29,12 +29,18 @@ The whole playbook as one plain-text file, rebuilt on every change, starting wit
 
 | You use | Do this |
 |---|---|
-| **Claude (claude.ai)** | Create a Project. Paste the link above in the first prompt, or save [`PLAYBOOK.md`](https://raw.githubusercontent.com/myappz-ai/micro-app-builder/dist/PLAYBOOK.md) and upload it to Project knowledge. Paste `templates/project-instructions.md` into the Project's custom instructions. Add the connectors in `docs/02-connectors.md`. Start a chat with the prompt in `docs/19-prompts.md`. |
+| **Claude (claude.ai)** | Create a Project. Paste the link above in the first prompt, or save [`PLAYBOOK.md`](https://raw.githubusercontent.com/myappz-ai/micro-app-builder/dist/PLAYBOOK.md) and upload it to Project knowledge. Paste `templates/project-instructions.md` into the Project's custom instructions. Add the connectors in `docs/02-connectors.md`. Start a chat with the first prompt in `core/02-first-prompt-template.md` (shorter prompts for later stages are in `docs/19-prompts.md`). |
 | **ChatGPT (Projects or agent mode)** | Create a Project, upload `PLAYBOOK.md` as a file, paste `templates/project-instructions.md` into the instructions, then the starter prompt. |
 | **Any co-work / browser agent** | Give it `PLAYBOOK.md` and say "Read this, then follow the starter prompt." Agents without app builder tools use the browser steps in each doc. |
 | **A developer** | Read `core/` first, then the docs in order. `docs/18-case-study-ads-hub.md` (appendix) shows every decision in a real app. |
 
-`PLAYBOOK.md` is the entire playbook in one file, in this order: Part 1, read first (the CORE page, the worked example and the app shell code); Part 2, the reference (this introduction, the rules for AI agents (`AGENTS.md`), every doc in `docs/`, every template and code file in `templates/`, the changelog and the contributing guide); Part 3, the appendix (the Ads Hub and Meta material). Each file is copied verbatim. A single upload or a single link carries everything. CI builds it and the PDF on every push to `main`, keeps an always-current copy on the `dist` branch (plain text link for AI tools: `https://raw.githubusercontent.com/myappz-ai/micro-app-builder/dist/PLAYBOOK.md`), and attaches both to each release (or run `python3 scripts/build_playbook.py` locally). They are not committed to `main`.
+`PLAYBOOK.md` is the entire playbook in one file, in this order: Part 1, read first (the CORE page, the worked example, the first-prompt template and the app shell code); Part 2, the reference (this introduction, the rules for AI agents (`AGENTS.md`), every doc in `docs/`, every template and code file in `templates/`, the changelog and the contributing guide); Part 3, the appendix (the Ads Hub and Meta material). Each file is copied verbatim. A single upload or a single link carries everything. CI builds it and the PDF on every push to `main`, keeps an always-current copy on the `dist` branch (plain text link for AI tools: `https://raw.githubusercontent.com/myappz-ai/micro-app-builder/dist/PLAYBOOK.md`), and attaches both to each release (or run `python3 scripts/build_playbook.py` locally). They are not committed to `main`.
+
+## Copy this first prompt
+
+The first message to paste into a new AI chat is in [core/02-first-prompt-template.md](core/02-first-prompt-template.md). It has the playbook link, the line "Use the App Builder connector (MCP)", placeholders for workspace, sub-account and dashboard, fields for the app idea, who it is for and must-haves, and five roles in order: product researcher, CTO plan (stop and show the plan), CTO build, QA test, and CTO publish. Fill the placeholders with your values; do not put real account ids in a copy you will share. The same page has a dental clinic filled example, and a one-line change if you want the plan shown without waiting.
+
+The plan and build roles require the AI to check App Builder blocks (`list_blocks`, `list_screens`) and the playbook templates first, and to pick a look from [doc 31](docs/31-industry-look-and-feel.md) (the client's brand always wins; never a generic purple look).
 
 ---
 
@@ -44,6 +50,7 @@ The whole playbook as one plain-text file, rebuilt on every change, starting wit
 |---|---|---|
 | CORE | [Read this first](core/00-CORE.md) | The method on one page: the complete app, the plan before code, the build with real tool names, the rules never skipped, done |
 | Example | [Bus booking app](core/01-example-bus-booking.md) | A one-line brief expanded into people, 22 features, 18 screens with nav placement, data and build order |
+| First prompt | [Copy this first prompt](core/02-first-prompt-template.md) | A five-role first message to paste into a new chat, with a dental clinic filled example and a no-stop variant |
 | Shell | [templates/shell/](templates/shell/) | Code to copy: AppShell (side menu, top bar, account menu, phone tab bar), App (sign-in gate, roles, routes), Dashboard (four states, request gate), router |
 | 00 | [Start here](docs/00-start-here.md) | New AI account to first app: project, files, connectors, first prompt |
 | 01 | [Platform and stack](docs/01-platform-and-stack.md) | The platform model, sub-accounts, link types, the stack, the real App Builder tool and code names |
@@ -76,6 +83,7 @@ The whole playbook as one plain-text file, rebuilt on every change, starting wit
 | 28 | [Case study: Gym Hub](docs/28-case-study-gym-hub.md) | A full app grown one round at a time: how the owner worked, the rounds, the bugs worth knowing |
 | 29 | [Rate limits and the request budget](docs/29-rate-limits-and-request-budget.md) | Mandatory for every app: 6 requests per screen, one request gate, no jobs on page open, safe storage, platform-team recommendations |
 | 30 | [Pre-publish performance review](docs/30-pre-publish-performance-review.md) | The manual review a person runs before publish: Network tab counts, 60 s idle, preview and incognito, slow and offline, code search, sign-off |
+| 31 | [Industry look and feel](docs/31-industry-look-and-feel.md) | Starting palettes, type, layout, patterns and names to look at for 30 kinds of business; the client's brand always wins |
 
 Templates: [project instructions](templates/project-instructions.md), [feature checklist](templates/feature-checklist.md), [hand-over note](templates/handover-template.md), [connector check](templates/connector-check.md), [performance review checklist](templates/performance-review-checklist.md). Code to copy: [app shell](templates/shell/AppShell.tsx), [App.tsx](templates/shell/App.tsx), [dashboard](templates/shell/Dashboard.tsx), [router](templates/shell/router.ts), [request gate](templates/request-gate.ts), [safe storage](templates/safe-storage.ts).
 
