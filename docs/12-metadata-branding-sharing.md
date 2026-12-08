@@ -7,7 +7,7 @@ Everything that makes the app look like a product outside its own screens: its n
 | Piece | Where it is set | Notes |
 |---|---|---|
 | App name | the app builder, Settings, General, **Name** | Shown in the app list, editor header and browser tab title |
-| Description | the app builder, Settings, General, **Description** | Internal ("only you see this") |
+| Description | the app builder, Settings, General, **Description** | **Public.** Crawlers that do not run JavaScript (AI crawlers, link previews) read it. Write public marketing copy, never internal admin text (doc 32, step 6) |
 | In-app name | Code: sidebar header, sign-in `BRAND.appName`, preloader | Change all three together |
 | Logo mark | Code (inline SVG or the sign-in block's mark) | Keep one source of truth for the mark |
 | Tagline | Code: sign-in `BRAND.tagline` | Global wording; no country-only words if the product is global |
@@ -51,6 +51,8 @@ The platform serves `/app/<slug>` with **empty** `og:title`, `og:description`, `
 3. Set `twitter:card` to `summary_large_image`.
 
 Until then: share the link with a short line of text, or share the image itself.
+
+Pages with their own address (a public website) also set a unique title, description, canonical address and share tags on every route from code: see `32-seo-and-indexing.md`. Crawlers that do run JavaScript, such as Google, read those.
 
 ## Favicon and app icon
 

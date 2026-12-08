@@ -44,12 +44,14 @@ Work in these five roles, in this order.
 - Data and security: role-based visibility; realistic sample data that is never presented as the business's live figures; no private data on public pages.
 - Notifications (WhatsApp or email reminders and receipts) where the plan called for them. Reports: dashboard plus CSV export. Settings: business name, logo, hours, staff and permissions, editable without code.
 - Performance: fast first load and the request budget in docs 29 and 30. Launch: name, logo, PWA install, domain, short staff how-to guide.
+- Public pages (any page people open without signing in): by default, without being asked, do the SEO and indexing steps of doc 32: per-route title, description, canonical, robots rule, share tags and JSON-LD, `noindex` on private and 404 pages, real links, a /sitemap page, no extra data reads.
 
 4. QA TEAM: TEST
 - Walk every planned screen for every role on desktop (1440) and mobile (375) with look_at_app. Check that each screen is reachable from the nav.
 - First-five-minutes test: a new user can sign up or be invited, find the dashboard, and complete the main action.
 - Verify sign-up, sign-in and password reset on the live or preview link.
 - Confirm four states on every data block, contrast and tap targets, and that deletes ask for confirmation.
+- If there are public pages: check them with a Googlebot user agent and Lighthouse on the live domain (doc 32, step 8).
 - Clean out test data before publish.
 
 5. CTO: PUBLISH
@@ -103,12 +105,14 @@ Work in these five roles, in this order.
 - Data and security: role-based visibility; realistic sample data that is never presented as the practice's live figures; no private patient data on public pages.
 - Notifications (WhatsApp or email reminders and receipts) where the plan called for them. Reports: dashboard plus CSV export. Settings: practice name, logo, hours, staff and permissions, editable without code.
 - Performance: fast first load and the request budget in docs 29 and 30. Launch: name, logo, PWA install, domain, short staff how-to guide.
+- Public pages (any page people open without signing in): by default, without being asked, do the SEO and indexing steps of doc 32: per-route title, description, canonical, robots rule, share tags and JSON-LD, `noindex` on private and 404 pages, real links, a /sitemap page, no extra data reads.
 
 4. QA TEAM: TEST
 - Walk every planned screen for every role on desktop (1440) and mobile (375) with look_at_app. Check that each screen is reachable from the nav.
 - First-five-minutes test: a new user can sign up or be invited, find the dashboard, and complete the main action (staff: check in a visit; patient: book or see an upcoming visit).
 - Verify sign-up, sign-in and password reset on the live or preview link.
 - Confirm four states on every data block, contrast and tap targets, and that deletes ask for confirmation.
+- If there are public pages: check them with a Googlebot user agent and Lighthouse on the live domain (doc 32, step 8).
 - Clean out test data before publish.
 
 5. CTO: PUBLISH

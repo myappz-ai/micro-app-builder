@@ -18,7 +18,7 @@ This page is the whole method in short. Everything after it is reference. If you
 | **Roles** | Who signs in (owner, admin, staff, customer) and which screens each sees; the nav shows only their screens | `noaccess`, `members`, `invitepeople` |
 | **Settings** | Business details, members and roles, notifications, the owner's choices | `settings`, `profile`, `members`, `notifprefs` |
 | **Sign-in** | Branded sign-in, forgot password (the kit's `ForgotPasswordForm`), first admin with `create_app_admin` | group `sign-in` |
-| **Public pages** (when customers never sign in) | The booking, order or enquiry page customers use, plus its confirmation | `bookpage`, `checkout`, `ordertrack`, `leadpage` |
+| **Public pages** (when customers never sign in) | The booking, order or enquiry page customers use, plus its confirmation. Every public page also gets the search and indexing basics of doc 32 | `bookpage`, `checkout`, `ordertrack`, `leadpage` |
 | **States** | Loading, empty, error and content for every block that loads data | group `states` |
 
 Ready code for the shell is in `templates/shell/` (AppShell.tsx, App.tsx, Dashboard.tsx, router.ts): copy it, then restyle it. `list_screens` gives ready page layouts (Finance, CRM, Sales, HR, Shop...). They are page bodies: put them **inside** the shell.
@@ -30,7 +30,7 @@ Before the first `write_files`, turn the brief into a plan and put it in `note_r
 1. **People:** every type of user (owner, staff, customer, visitor). For each: signs in or not, and their main journey from first visit to coming back.
 2. **The bar:** which well-loved products already do this, and what people expect from them. Meet that bar.
 3. **Features: 15 to 25 for a typical brief.** What was asked, plus what the product needs to work end to end: around every main action ask who is told, is there a reminder, can it be changed or cancelled, does money move, does someone approve, what does the owner see later (lists, totals, reports, export).
-4. **Screen list with nav placement:** every screen, which nav section it sits in, and which roles see it. Detail and form screens are listed under their list screen.
+4. **Screen list with nav placement:** every screen, which nav section it sits in, and which roles see it. Detail and form screens are listed under their list screen. For an app with public pages, also mark every route public (index) or private (noindex): doc 32, step 0.
 5. **Data:** each feature's source (platform action from `search_actions`, account data from `list_data` and `describe_data`, or app data in `app.db`).
 6. **Blocks and components for each screen:** after `list_screens` and `list_blocks` (include `{ group: "layout" }`), map every screen to a kit block or screen and to playbook components in `templates/shell/` and the other templates. Reuse those first. If something still needs custom code, say why in the plan and later in `hand_over`.
 
@@ -77,6 +77,7 @@ Build all of it in one go. A shell with empty pages is not a first version.
 5. **Platform first:** if `search_actions` finds an action for a job (bookings, payments, messages, contacts), use it so the data lands in the business's real modules.
 6. **Wiring that breaks silently:** wrap the app once in `<TooltipProvider>`, render `<Toaster />` once, `<Sidebar>` only inside `<SidebarProvider>`, hash routes (there is no router package), add an import in the same save as the code that uses it, build dates from local parts (never `toISOString()` for "today").
 7. **Safety:** never a password, key or token in code, variables or chat. Ask before sending, posting or deleting anything real. Publish only when asked.
+8. **Public pages are findable (doc 32):** an app with any page people can open without signing in gets, by default and without being asked, a unique title, description, canonical address, robots rule, share tags and JSON-LD on every public route; `noindex` on sign-in, admin, member, personal-link, redirect and 404 pages; real `<a href>` links in every menu and the footer; a `/sitemap` page; and a public Description setting. It adds no data reads. Clean paths (not hash routes) on the custom domain; hash routes stay for signed-in work apps.
 
 ## 6. Done means
 
@@ -85,10 +86,11 @@ Build all of it in one go. A shell with empty pages is not a first version.
 - [ ] Every role's main journey was walked with `look_at_app` on desktop and mobile, and the issues it showed are fixed.
 - [ ] Every data block has its four states; the compile check passes; every link passed `check_url`.
 - [ ] The request budget holds (doc 29) and the review in doc 30 passed before any publish.
+- [ ] If the app has any public page: the SEO and indexing steps of doc 32 are done and verified on the live custom domain (head tags, noindex, real links, `/sitemap`, public Description), and the platform gaps are named in `hand_over`.
 - [ ] `hand_over` lists every planned feature as done or a named platform gap, every placeholder, every place custom code was used and why, and what the owner must do.
 
 If any box is unchecked, the app is not done: build it now, or say plainly in `hand_over` what is missing and why.
 
 ## Where to go next
 
-First prompt to paste: `core/02-first-prompt-template.md`. Planning: doc 04 and doc 20. Data: doc 05. Design: docs 08, 09 and 31 (industry look and feel). Sign-in and roles: doc 10. Publish: doc 15. Problems: doc 17. Speed and limits: docs 13, 29, 30. Member portals and phone apps: docs 23 to 26. Payments, staff and HR: doc 27. The appendix at the end holds the Ads Hub and Meta material (docs 06, 07, 18).
+First prompt to paste: `core/02-first-prompt-template.md`. Planning: doc 04 and doc 20. Data: doc 05. Design: docs 08, 09 and 31 (industry look and feel). Sign-in and roles: doc 10. Publish: doc 15. Public pages and search: doc 32. Problems: doc 17. Speed and limits: docs 13, 29, 30. Member portals and phone apps: docs 23 to 26. Payments, staff and HR: doc 27. The appendix at the end holds the Ads Hub and Meta material (docs 06, 07, 18).
