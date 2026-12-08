@@ -84,6 +84,7 @@ The plan and build roles require the AI to check App Builder blocks (`list_block
 | 29 | [Rate limits and the request budget](docs/29-rate-limits-and-request-budget.md) | Mandatory for every app: 6 requests per screen, one request gate, no jobs on page open, safe storage, platform-team recommendations |
 | 30 | [Pre-publish performance review](docs/30-pre-publish-performance-review.md) | The manual review a person runs before publish: Network tab counts, 60 s idle, preview and incognito, slow and offline, code search, sign-off |
 | 31 | [Industry look and feel](docs/31-industry-look-and-feel.md) | Starting palettes, type, layout, patterns and names to look at for 30 kinds of business; the client's brand always wins |
+| 32 | [SEO and indexing for public pages](docs/32-seo-and-indexing.md) | Mandatory for any app with a public page: per-route title, description, canonical, robots, share tags and JSON-LD, noindex for private pages, real links, a /sitemap page, a public Description, live verification, honest platform limits, and the owner's post-launch checklist |
 
 Templates: [project instructions](templates/project-instructions.md), [feature checklist](templates/feature-checklist.md), [hand-over note](templates/handover-template.md), [connector check](templates/connector-check.md), [performance review checklist](templates/performance-review-checklist.md). Code to copy: [app shell](templates/shell/AppShell.tsx), [App.tsx](templates/shell/App.tsx), [dashboard](templates/shell/Dashboard.tsx), [router](templates/shell/router.ts), [request gate](templates/request-gate.ts), [safe storage](templates/safe-storage.ts).
 
@@ -105,6 +106,7 @@ The full list, with the build steps, is [core/00-CORE.md](core/00-CORE.md).
 10. **Ask before changing anything in a connected app** (messages, posts, deletes, settings).
 11. **Publish only when asked** (or when the person has given standing approval to publish after you finish). Always preview first, check that nobody published a newer version, then publish, then confirm the live link.
 12. **Hand over honestly:** what works, what data it uses, what is a placeholder, what is still open.
+13. **Public pages are findable, by default.** Any page people can open without signing in gets its own title, description, canonical, robots rule, share tags and JSON-LD, real `<a href>` links, a `/sitemap` page and a public Description setting; private pages are `noindex`; none of it adds a data read (doc 32).
 
 ---
 

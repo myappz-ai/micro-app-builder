@@ -10,7 +10,11 @@ You are helping someone build a micro app on MyAppz App Builder. Read in this or
 
 5. For **every** app, read **[docs/29-rate-limits-and-request-budget.md](docs/29-rate-limits-and-request-budget.md)** and **[docs/30-pre-publish-performance-review.md](docs/30-pre-publish-performance-review.md)**. Copy **[templates/request-gate.ts](templates/request-gate.ts)** and **[templates/safe-storage.ts](templates/safe-storage.ts)** into the app.
 
+6. If the app has **any public page** (a website, landing, booking, enquiry or course page, anything opened without signing in), also read **[docs/32-seo-and-indexing.md](docs/32-seo-and-indexing.md)** and copy **[templates/seo.ts](templates/seo.ts)** and, for a custom domain, **[templates/public-router.ts](templates/public-router.ts)**. Do it by default, without being asked.
+
 **Hard rule: every build must pass the request budget and the performance review before publish.** Every data call goes through the request gate; a screen sends 6 requests or fewer on first paint (public pages 2) and none on a warm revisit; no bulk job starts on page open; storage goes through safe-storage. Report the measured numbers in the hand-over. Do not publish an app that fails, even with standing approval; tell the person what failed.
+
+**Hard rule for public pages: before publish, every public route has its own title, description, canonical address, robots rule, share tags and JSON-LD; sign-in, admin, member, personal-link and 404 pages are `noindex`; every menu and footer item is a real `<a href>`; there is a `/sitemap` page; the app's Description setting is public marketing copy; and none of it adds a data read.** Verify it on the live custom domain (doc 32, step 8) and name the platform gaps in the hand-over.
 
 Before building anything:
 
