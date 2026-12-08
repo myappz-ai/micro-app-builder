@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.10.0 (2026-12-09)
+
+Goal: every site an agent builds is findable by search engines, AI search and link previews, by default, without the owner asking.
+
+- New doc 32, SEO and indexing for public pages, a mandatory pre-publish step for any app with a public page: list every route as public or private; clean paths on the custom domain (search engines ignore `#`); per-route title, description, canonical on the custom domain, robots rule, Open Graph and Twitter tags and JSON-LD (business, website, page, breadcrumb, plus Course, Product, Event or FAQ where real); `noindex` for sign-in, admin, member areas, personal and tokenized links, redirect pages and the 404 page; real `<a href>` links in every menu, the phone sheet and the footer, still single-page (no reload, menus close, Back works); an HTML `/sitemap` page linked from the footer; the Description setting as public marketing copy; only real facts, never invented stats, reviews or names; zero added data reads (doc 29).
+- Verification on the live custom domain: a headless browser with a Googlebot user agent (script in the doc), Lighthouse aiming for SEO, Accessibility and Best Practices of 100, and a click-test of the navigation.
+- Honest platform limits written down: `robots.txt`, `sitemap.xml` and `llms.txt` are not served per custom domain; no custom head scripts (so Search Console by DNS TXT, and no Clarity); no pre-rendering for crawlers that do not run JavaScript; one large bundle hurts mobile Core Web Vitals.
+- New code: `templates/seo.ts` (head tags, JSON-LD, real links that stay single-page) and `templates/public-router.ts` (clean paths on custom domains, hash routes elsewhere). New sheets: `templates/seo-checklist.md` (builder) and `templates/owner-seo-handover.md` (optional post-launch list for the owner: Search Console page indexing and noindex check, striking-distance keywords, Bing import, Core Web Vitals, crawl stats, Google Alerts, AI citations, competitor keywords, site audit, Clarity once supported).
+- Wired into the rest: new CORE rule 8 and a Done-means box; AGENTS.md step 6 and a hard rule; doc 15 pre-publish item 8; doc 12 now says the Description setting is public; first-prompt template, project instructions, feature checklist and hand-over template updated; README row 32 and rule 13; `llms.txt` entries. Existing section numbers are unchanged (docs 29 and 30 still hold the request budget).
+
 ## 1.9.1 (2026-12-02)
 
 Goal: the first message in a new chat, and the look of the app, should be as clear as the CORE page.

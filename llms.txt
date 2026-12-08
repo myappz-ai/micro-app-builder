@@ -24,6 +24,7 @@ The one link: https://raw.githubusercontent.com/myappz-ai/micro-app-builder/dist
 - [Rate limits and the request budget (mandatory for every app)](https://raw.githubusercontent.com/myappz-ai/micro-app-builder/main/docs/29-rate-limits-and-request-budget.md)
 - [Pre-publish performance review (manual)](https://raw.githubusercontent.com/myappz-ai/micro-app-builder/main/docs/30-pre-publish-performance-review.md)
 - [Industry look and feel](https://raw.githubusercontent.com/myappz-ai/micro-app-builder/main/docs/31-industry-look-and-feel.md)
+- [SEO and indexing for public pages (mandatory for any app with a public page)](https://raw.githubusercontent.com/myappz-ai/micro-app-builder/main/docs/32-seo-and-indexing.md)
 - [Request gate template](https://raw.githubusercontent.com/myappz-ai/micro-app-builder/main/templates/request-gate.ts) and [safe storage template](https://raw.githubusercontent.com/myappz-ai/micro-app-builder/main/templates/safe-storage.ts)
 
 ## Every doc
@@ -62,3 +63,4 @@ If you cannot open the single file, read these in order. Together they are the s
 - [docs/29-rate-limits-and-request-budget.md](https://raw.githubusercontent.com/myappz-ai/micro-app-builder/main/docs/29-rate-limits-and-request-budget.md)
 - [docs/30-pre-publish-performance-review.md](https://raw.githubusercontent.com/myappz-ai/micro-app-builder/main/docs/30-pre-publish-performance-review.md)
 - [docs/31-industry-look-and-feel.md](https://raw.githubusercontent.com/myappz-ai/micro-app-builder/main/docs/31-industry-look-and-feel.md)
+- [docs/32-seo-and-indexing.md](https://raw.githubusercontent.com/myappz-ai/micro-app-builder/main/docs/32-seo-and-indexing.md)

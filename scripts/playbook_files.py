@@ -47,6 +47,8 @@ CODE_NOTES = {
     "templates/shell/router.ts": "Copy into the app as `src/lib/router.ts`.",
     "templates/request-gate.ts": "Copy into the app as `src/lib/gate.ts` (see doc 29).",
     "templates/safe-storage.ts": "Copy into the app (see doc 29).",
+    "templates/seo.ts": "Copy into the app as `src/lib/seo.ts` for every app with public pages (see doc 32).",
+    "templates/public-router.ts": "Copy into the app as `src/lib/router.ts` when the app has public pages on a custom domain (see doc 32, step 1).",
 }
 
 
