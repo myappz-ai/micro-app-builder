@@ -16,6 +16,7 @@ No passwords, tokens or keys are in this file, on purpose.
 | Live version | |
 | Outside accounts (e.g. Meta business, ad account) | (masked in shared copies) |
 | Variables | |
+| Public Description (Settings, General): new text and old value | |
 
 ## 3. Connectors and status (date, time)
 | Connector | Where | Status | Used for |
@@ -31,6 +32,8 @@ Each source (sub-account data, app data, Connector Hub, platform actions), the f
 
 ## 6. Rules to keep
 House rules for this app (wording, defaults, privacy, approvals).
+
+Public pages: routes marked index or noindex, SEO check results (Googlebot user agent, Lighthouse SEO, Accessibility, Best Practices, Performance with LCP and CLS), and named platform gaps (doc 32).
 
 ## 7. Open items and next steps
 Numbered, each with who does it.

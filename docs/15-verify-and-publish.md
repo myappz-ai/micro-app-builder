@@ -10,6 +10,7 @@
 5. **Feature checklist** gone through item by item: done with a platform module, done with app data, or a named platform gap.
 6. **Request budget and performance review** (`29-rate-limits-and-request-budget.md`, `30-pre-publish-performance-review.md`): every call goes through the request gate, first paint 6 requests or fewer (public pages 2), warm revisit 0, no background burst in 60 seconds of idle, no job on page open. Report the numbers in the hand-over; a person signs off the review before publish.
 7. **Numbers sanity:** compare one or two numbers on screen with the source (for example today's Meta spend from a direct Meta **Insights** (`GET /{ad-account}/insights`) read, today's registrations from `form_submissions`). Same timezone, same filters.
+8. **SEO and indexing, when the app has any public page** (`32-seo-and-indexing.md`, sheet `templates/seo-checklist.md`): every public route has its own title, description, canonical, robots rule, share tags and JSON-LD; private and 404 pages are `noindex`; menus and footer are real links; `/sitemap` exists; the Description setting is public copy (owner pasted it); no data read was added. Check it on the live custom domain after publishing with a Googlebot user agent and Lighthouse, report the numbers and the named platform gaps, and give the owner `templates/owner-seo-handover.md`. This is a required step, not an extra.
 
 ## Publish
 
